@@ -30,8 +30,14 @@ private func L(_ key: String, _ arg: String) -> String {
     String(format: NSLocalizedString(key, comment: ""), arg)
 }
 
+private struct RingWidth: PreferenceKey {
+    static var defaultValue: CGFloat = 150
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
 struct RootView: View {
     @ObservedObject var model: WatchModel
+    @State private var ringWidth: CGFloat = 150
 
     var body: some View {
         let colors = model.reached ? Palette.done : Palette.water
@@ -58,9 +64,12 @@ struct RootView: View {
                             .minimumScaleFactor(0.6)
                     }
                 }
-                // Inside the 10 pt ring with room to spare: wide amounts ("1,750 ml") shrink instead.
-                .padding(24)
+                // A width cap is what makes minimumScaleFactor shrink wide amounts ("1,750 ml") to
+                // stay inside the ring; padding alone lets the text overflow. 68% fits every watch size.
+                .frame(width: ringWidth * 0.68)
             }
+            .background(GeometryReader { g in Color.clear.preference(key: RingWidth.self, value: g.size.width) })
+            .onPreferenceChange(RingWidth.self) { ringWidth = $0 }
             .accessibilityElement(children: .combine)
 
             Button(action: model.log) {
