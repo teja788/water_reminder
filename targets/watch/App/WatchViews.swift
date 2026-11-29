@@ -58,7 +58,8 @@ struct RootView: View {
                             .minimumScaleFactor(0.6)
                     }
                 }
-                .padding(16)
+                // Inside the 10 pt ring with room to spare: wide amounts ("1,750 ml") shrink instead.
+                .padding(24)
             }
             .accessibilityElement(children: .combine)
 
