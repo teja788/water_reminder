@@ -65,10 +65,11 @@ struct RootView: View {
                     }
                 }
                 // A width cap is what makes minimumScaleFactor shrink wide amounts ("1,750 ml") to
-                // stay inside the ring; padding alone lets the text overflow. 68% fits every watch size.
+                // stay inside the ring; padding alone lets the text overflow. The ring is a circle, so its
+                // size is the smaller side of the stack. 68% fits every watch size.
                 .frame(width: ringWidth * 0.68)
             }
-            .background(GeometryReader { g in Color.clear.preference(key: RingWidth.self, value: g.size.width) })
+            .background(GeometryReader { g in Color.clear.preference(key: RingWidth.self, value: min(g.size.width, g.size.height)) })
             .onPreferenceChange(RingWidth.self) { ringWidth = $0 }
             .accessibilityElement(children: .combine)
 
