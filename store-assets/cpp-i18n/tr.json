@@ -1,0 +1,17 @@
+{
+  "widget": { "promo": "Ana Ekrandan bir bardak ekle, uygulamayı açmana gerek yok.", "link": ["widget"] },
+  "reminder": { "promo": "Gün boyu nazik hatırlatmalar; hedefine ulaştığın anda susar.", "link": ["hatırlatıcısı", "alarm"] },
+  "habit": { "promo": "Haftada bir kaçırılan günü affeden bir seri ve her günün geçmişi.", "link": ["alışkanlık"] },
+  "tracker": { "caption": "Her bardak sayılır", "promo": "Her bardağı tek dokunuşla say, şişenin gün boyu dolmasını izle.", "link": ["sayacı"] },
+  "bottle": { "caption": "Günün bir şişeyi dolduruyor", "promo": "Kaydettiğin her bardakla dolan bir su şişesi.", "link": ["şişe"] },
+  "glass": { "caption": "Her bardağa tek dokunuş", "promo": "Üç bardak boyu ve özel miktar. Her bardağa tek dokunuş.", "link": ["bardak"] },
+  "daily": { "caption": "Her gün yeterince su iç", "promo": "Sürdürebileceğin basit bir günlük su rutini.", "link": [] },
+  "hydration": { "caption": "Hidrasyon, sessiz sakin", "promo": "Rahatsız edilmeden su iç: hedefine ulaşınca hatırlatmalar susar.", "link": ["hidrasyon"] },
+  "workout": { "caption": "Her antrenmandan sonra su iç", "promo": "Her antrenmandan sonra bir bardak kaydet, günün nasıl biriktiğini gör.", "link": [] },
+  "fasting": { "caption": "İftardan sahura su", "promo": "İftar ile sahur arasında hatırlatmalar.", "link": [] },
+  "morning": { "caption": "Güne suyla başla", "promo": "Hatırlatmalar uyandığında başlar, uyumadan önce biter.", "link": [] },
+  "notifications": { "caption": "Nazik uyarılar, asla spam yok", "promo": "Hedefine ulaştığında duran nazik bildirimler.", "link": ["bildirim"] },
+  "history": { "caption": "Haftan bir bakışta", "promo": "7 günlük grafik ve kaydettiğin her gün.", "link": [] },
+  "ipad": { "caption": "iPad için de tasarlandı", "promo": "iPad'de Sip: aynı şişe, büyük ekran için tasarlandı.", "link": [] },
+  "simple": { "caption": "Basit. Tek ekran, tek şişe", "promo": "Tek ekran, tek şişe, her bardağa tek dokunuş.", "link": [] }
+}

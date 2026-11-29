@@ -15,12 +15,20 @@ export const de: Strings = {
     widgetTipTitle: 'Vom Home-Bildschirm aus eintragen',
     widgetTipBody: 'Halte den Home-Bildschirm gedrückt, tippe auf „Bearbeiten“ oder + und füge das Sip-Widget hinzu.',
     widgetTipDismiss: 'Verstanden',
+    todayList: 'Heutige Getränke',
+    quietTitle: 'Die Gewohnheit sitzt',
+    quietBody: (time: string) =>
+      `Du erreichst dein Ziel an den meisten Tagen. Sip kann in den Ruhemodus wechseln: ein Check um ${time}, nur falls du unter der Hälfte deines Ziels liegst.`,
+    quietYes: 'Ruhemodus an',
+    quietNo: 'Erinnerungen behalten',
+    bottles: (done: string, total: string) => `${done} von ${total} Flaschen`,
   },
 
   bottle: {
     goalReached: 'Ziel erreicht! 🎉',
     ofGoal: (goal: string) => `von ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} von ${goal}`,
+    paceA11y: (percent: string) => `Bei gleichmäßigem Tempo wärst du jetzt etwa bei ${percent}`,
   },
 
   log: {
@@ -55,6 +63,12 @@ export const de: Strings = {
       `${date}${isToday ? ', heute' : ''}: ${amount}${met ? ', Ziel erreicht' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', Ziel erreicht' : ''}`,
+    weekCount: (met: number) => `Ziel an ${met} der letzten 7 Tage erreicht`,
+    restKept: 'Ein verpasster Tag pro Woche hält deine Serie am Leben',
+    section30: 'LETZTE 30 TAGE',
+    restLegend: 'Tag mit Ring = Pausentag, Serie bleibt erhalten',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, Pausentag, Serie bleibt erhalten`,
+    openDayHint: 'Zeigt die Getränke dieses Tages',
   },
 
   onboarding: {
@@ -71,6 +85,14 @@ export const de: Strings = {
     start: 'Los geht’s',
     permissionNote:
       'Wir fragen nach der Erlaubnis für Mitteilungen, damit dich Erinnerungen erreichen.',
+  },
+
+  day: {
+    empty: 'An diesem Tag nichts eingetragen.',
+    add: 'Getränk hinzufügen',
+    addA11y: (amount: string) => `${amount} zu diesem Tag hinzufügen`,
+    deleteA11y: (amount: string, time: string) => `${amount} von ${time} löschen`,
+    done: 'Fertig',
   },
 
   settings: {
@@ -91,10 +113,20 @@ export const de: Strings = {
     unitsNote: 'Ändert nur die Anzeige. Gespeichert wird alles in ml.',
     presetSizes: 'Glasgrößen (ml)',
     cupA11y: (index: number) => `Größe von Glas ${index} in Millilitern`,
+    presetSizesOz: 'Glasgrößen (oz)',
+    cupA11yOz: (index: number) => `Größe von Glas ${index} in Unzen`,
     defaultCup: 'Standardglas',
     defaultCupA11y: (amount: string) => `Standardglas ${amount}`,
     cupNote: 'Wird eingetragen, wenn du in einer Erinnerung auf „Eintragen“ tippst.',
+    bottleLabel: (units: string) => `Meine Flasche (${units})`,
+    bottleA11y: (unitName: string) => `Größe deiner Flasche in ${unitName}`,
+    bottleNote: 'Trage unter „Heute“ halbe oder ganze Flaschen ein. Leer lassen, um Gläser zu nutzen.',
     reminders: 'Erinnerungen',
+    health: 'Apple Health',
+    healthNote: 'Speichert das Wasser, das du einträgst, in Apple Health. Sip liest nie deine Gesundheitsdaten.',
+    healthDenied: 'Erlaube Sip in der Health-App: Teilen → Apps → Sip.',
+    quietMode: 'Ruhemodus',
+    quietNote: (time: string) => `Ein Check um ${time}, nur falls du unter der Hälfte deines Ziels liegst.`,
     enableInIosSettings: 'Mitteilungen in den iOS-Einstellungen aktivieren',
     version: (version: string) => `Version ${version}`,
     privacyNote: 'Deine Getränke und Einstellungen bleiben auf diesem Gerät. Gesendet werden nur anonyme Nutzungszahlen.',

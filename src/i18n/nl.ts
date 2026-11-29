@@ -16,12 +16,20 @@ export const nl: Strings = {
     widgetTipTitle: 'Log vanaf je beginscherm',
     widgetTipBody: 'Houd je beginscherm ingedrukt, tik op Wijzig of + en voeg de Sip-widget toe.',
     widgetTipDismiss: 'Begrepen',
+    todayList: 'Drankjes van vandaag',
+    quietTitle: 'De gewoonte zit erin',
+    quietBody: (time: string) =>
+      `Je haalt je doel op de meeste dagen. Sip kan naar de stille modus: één check om ${time}, alleen als je onder de helft van je doel zit.`,
+    quietYes: 'Stille modus aan',
+    quietNo: 'Herinneringen houden',
+    bottles: (done: string, total: string) => `Flessen: ${done} / ${total}`,
   },
 
   bottle: {
     goalReached: 'Doel gehaald! 🎉',
     ofGoal: (goal: string) => `van ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} van ${goal}`,
+    paceA11y: (percent: string) => `Bij een gelijkmatig tempo zou je nu rond ${percent} zitten`,
   },
 
   log: {
@@ -58,6 +66,12 @@ export const nl: Strings = {
       `${date}${isToday ? ', vandaag' : ''}: ${amount}${met ? ', doel gehaald' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', doel gehaald' : ''}`,
+    weekCount: (met: number) => `Doel gehaald op ${met} van de afgelopen 7 dagen`,
+    restKept: 'Eén gemiste dag per week houdt je reeks in stand',
+    section30: 'AFGELOPEN 30 DAGEN',
+    restLegend: 'Omcirkelde dag = rustdag, reeks blijft staan',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, rustdag, reeks blijft staan`,
+    openDayHint: 'Toont de drankjes van deze dag',
   },
 
   onboarding: {
@@ -74,6 +88,14 @@ export const nl: Strings = {
     start: 'Start',
     permissionNote:
       'We vragen toestemming voor meldingen, zodat de herinneringen je bereiken.',
+  },
+
+  day: {
+    empty: 'Niets genoteerd op deze dag.',
+    add: 'Drankje toevoegen',
+    addA11y: (amount: string) => `${amount} aan deze dag toevoegen`,
+    deleteA11y: (amount: string, time: string) => `${amount} om ${time} verwijderen`,
+    done: 'Gereed',
   },
 
   settings: {
@@ -94,10 +116,20 @@ export const nl: Strings = {
     unitsNote: 'Bepaalt hoe hoeveelheden worden getoond. Alles wordt in ml opgeslagen.',
     presetSizes: 'Vaste maten (ml)',
     cupA11y: (index: number) => `Glas ${index}, maat in milliliter`,
+    presetSizesOz: 'Vaste maten (oz)',
+    cupA11yOz: (index: number) => `Glas ${index}, maat in ounces`,
     defaultCup: 'Standaardglas',
     defaultCupA11y: (amount: string) => `Standaardglas ${amount}`,
     cupNote: 'Wordt genoteerd als je in een herinnering op de snelknop tikt.',
+    bottleLabel: (units: string) => `Mijn fles (${units})`,
+    bottleA11y: (unitName: string) => `Grootte van je fles in ${unitName}`,
+    bottleNote: 'Noteer een halve of hele fles op Vandaag. Laat leeg om glazen te gebruiken.',
     reminders: 'Herinneringen',
+    health: 'Gezondheid',
+    healthNote: 'Zet het water dat je logt in Gezondheid. Sip leest nooit je gezondheidsgegevens.',
+    healthDenied: 'Sta Sip toe in de Gezondheid-app: Delen → Apps → Sip.',
+    quietMode: 'Stille modus',
+    quietNote: (time: string) => `Eén check om ${time}, alleen als je onder de helft van je doel zit.`,
     enableInIosSettings: 'Zet meldingen aan in de iOS-instellingen',
     version: (version: string) => `Versie ${version}`,
     privacyNote: 'Je drankjes en instellingen blijven op dit apparaat. Alleen anonieme gebruikstellingen worden verstuurd.',

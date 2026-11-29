@@ -1,0 +1,97 @@
+{
+  "widget": {
+    "promo": "Log een glas vanaf je beginscherm, zonder de app te openen.",
+    "link": [
+      "widget"
+    ]
+  },
+  "reminder": {
+    "promo": "Rustige herinneringen door de dag die stoppen zodra je je doel haalt.",
+    "link": [
+      "reminder"
+    ]
+  },
+  "habit": {
+    "promo": "Een reeks die je één gemiste dag per week vergeeft, en een overzicht van elke dag.",
+    "link": [
+      "gewoonte",
+      "reeks"
+    ]
+  },
+  "quiet": {
+    "caption": "Herinneringen die stoppen bij je doel",
+    "promo": "Herinneringen houden zich in als je druk bent en stoppen zodra je doel gehaald is.",
+    "link": []
+  },
+  "private": {
+    "caption": "Geen account. Blijft op je toestel",
+    "promo": "Geen account en geen aanmelding. Je drinklog blijft op je toestel.",
+    "link": []
+  },
+  "litres": {
+    "caption": "Bijhouden in liter en ml",
+    "promo": "Doel en glazen in ml, en typ je doel in liter als je dat wilt.",
+    "link": [
+      "liter"
+    ]
+  },
+  "bottle": {
+    "caption": "Je dag vult een fles",
+    "promo": "Een waterfles die zich vult met elk glas dat je logt.",
+    "link": [
+      "fles"
+    ]
+  },
+  "glass": {
+    "caption": "Eén tik per glas",
+    "promo": "Drie glasmaten en een eigen hoeveelheid. Eén tik per glas.",
+    "link": [
+      "glas"
+    ]
+  },
+  "daily": {
+    "caption": "Elke dag genoeg drinken",
+    "promo": "Een eenvoudige dagelijkse waterroutine die je volhoudt.",
+    "link": [
+      "doel"
+    ]
+  },
+  "hydration": {
+    "caption": "Gehydrateerd, in alle rust",
+    "promo": "Gehydrateerd blijven zonder gezeur: herinneringen stoppen zodra je doel gehaald is.",
+    "link": [
+      "hydratatie",
+      "hydrateren"
+    ]
+  },
+  "office": {
+    "caption": "Een waterpauze tussen vergaderingen",
+    "promo": "Rustige waterpauzes verspreid over je werkdag.",
+    "link": []
+  },
+  "morning": {
+    "caption": "Begin je dag met water",
+    "promo": "Herinneringen beginnen als je wakker wordt en stoppen voordat je gaat slapen.",
+    "link": []
+  },
+  "notifications": {
+    "caption": "Rustige meldingen, nooit spam",
+    "promo": "Rustige meldingen die stoppen zodra je doel gehaald is.",
+    "link": []
+  },
+  "history": {
+    "caption": "Je week in één oogopslag",
+    "promo": "Een grafiek van 7 dagen en elke dag die je hebt gelogd.",
+    "link": []
+  },
+  "ipad": {
+    "caption": "Ook gemaakt voor iPad",
+    "promo": "Sip op iPad: dezelfde fles, gemaakt voor het grotere scherm.",
+    "link": []
+  },
+  "simple": {
+    "caption": "Eenvoudig. Eén scherm, één fles",
+    "promo": "Eén scherm, één fles, één tik per glas.",
+    "link": []
+  }
+}

@@ -37,7 +37,15 @@ const BASE = process.env.SIP_URL ?? 'http://localhost:8091';
 const COMPOSE = path.join(os.homedir(), '.claude/skills/ship-ios-app/compose-screenshots.mjs');
 
 const LANGS = { en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', hi: 'hi-IN', it: 'it-IT', ja: 'ja-JP',
-  ko: 'ko-KR', nl: 'nl-NL', pl: 'pl-PL', pt: 'pt-BR', tr: 'tr-TR', zh: 'zh-TW' };
+  ko: 'ko-KR', nl: 'nl-NL', pl: 'pl-PL', pt: 'pt-BR', tr: 'tr-TR', zh: 'zh-TW',
+  ar: 'ar-SA', bn: 'bn-BD', ca: 'ca-ES', cs: 'cs-CZ', da: 'da-DK', el: 'el-GR', fi: 'fi-FI', gu: 'gu-IN',
+  he: 'he-IL', hr: 'hr-HR', hu: 'hu-HU', id: 'id-ID', kn: 'kn-IN', ml: 'ml-IN', mr: 'mr-IN', ms: 'ms-MY',
+  nb: 'nb-NO', or: 'or-IN', pa: 'pa-IN', ro: 'ro-RO', ru: 'ru-RU', sk: 'sk-SK', sl: 'sl-SI', sv: 'sv-SE',
+  ta: 'ta-IN', te: 'te-IN', th: 'th-TH', uk: 'uk-UA', ur: 'ur-PK', vi: 'vi-VN' };
+/** iOS mirrors these (app.json supportedLocales); the web build needs the page told. */
+const RTL = ['ar', 'he', 'ur'];
+/** The composer finds frames by the store locale's prefix: Norwegian's store locale is "no". */
+const frameDir = (lang) => (lang === 'nb' ? 'no' : lang);
 const DEVICES = {
   'iphone-6.9': { viewport: { width: 440, height: 956 }, deviceScaleFactor: 3 },
   'iphone-6.5': { viewport: { width: 428, height: 926 }, deviceScaleFactor: 3 },
@@ -145,7 +153,7 @@ function widgetHtml(t, locale, tablet) {
 async function shoot(browser, lang, device) {
   const t = catalog(lang);
   const locale = LANGS[lang];
-  const dir = path.join(HERE, 'screenshot-frames', lang === 'en' ? '' : lang, device);
+  const dir = path.join(HERE, 'screenshot-frames', lang === 'en' ? '' : frameDir(lang), device);
   await mkdir(dir, { recursive: true });
   const ctx = await browser.newContext({ ...DEVICES[device], locale, colorScheme: 'light' });
   const page = await ctx.newPage();
@@ -157,6 +165,9 @@ async function shoot(browser, lang, device) {
   // switch reminders off and Home would read "Reminders are off".
   await page.addInitScript(() => Object.defineProperty(Notification, 'permission', { get: () => 'granted' }));
   await page.addInitScript((s) => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)), seed);
+  if (RTL.includes(lang)) {
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { document.documentElement.dir = 'rtl'; }));
+  }
   await page.goto(BASE, { timeout: 300_000 });
   const tabs = page.getByRole('tab');
   await tabs.first().waitFor({ timeout: 120_000 });
@@ -201,7 +212,7 @@ if (process.argv[2] === 'compose') {
   compose();
 } else {
   const only = process.argv.find((a) => a.startsWith('--lang='))?.slice(7).split(',');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' });
   for (const lang of only ?? Object.keys(LANGS)) {
     const devices = process.argv.find((a) => a.startsWith('--device='))?.slice(9).split(',');
     for (const device of devices ?? Object.keys(DEVICES)) {

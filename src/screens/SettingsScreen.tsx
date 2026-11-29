@@ -15,14 +15,19 @@ import { Theme } from '../theme';
 import { ActivityLevel, Settings, Units } from '../types';
 import { HydrationState } from '../state';
 import {
+  amountToMl,
   calcGoalMl,
   formatAmount,
   goalInputToMl,
+  mlToAmount,
   weightFromKg,
   weightToKg,
 } from '../logic/hydration';
 import { requestNotificationPermission } from '../notifications';
+import { QUIET_CHECK_MINUTES } from '../logic/reminders';
+import { healthAvailable, requestHealthAccess } from '../health';
 import { hourLabel, t } from '../i18n';
+import { count } from '../analytics';
 
 /** Whole hours only — these ranges guarantee sleep > wake by construction. */
 const WAKE_HOURS = [5, 6, 7, 8, 9, 10, 11, 12];
@@ -35,7 +40,10 @@ const MIN_GOAL_ML = 500;
 const MAX_GOAL_ML = 8000;
 const MIN_CUP_ML = 50;
 const MAX_CUP_ML = 5000;
-const APP_VERSION = '1.3.0';
+/** "My bottle" sizes outside this are a typo, not a bottle. */
+const MIN_BOTTLE_ML = 250;
+const MAX_BOTTLE_ML = 3000;
+const APP_VERSION = '1.4.0';
 // Apple's own "leave a review" deep link. The in-app StoreKit sheet is NOT
 // used here on purpose: it silently does nothing once the user's three yearly
 // prompts are spent, so a button wired to it looks broken. See src/review.ts
@@ -51,6 +59,11 @@ const ACTIVITIES: Array<{ id: ActivityLevel; label: string }> = [
 /** Number('') is 0, not NaN — every caller also range-checks the result. */
 function parseNumber(text: string): number {
   return Number(text.trim().replace(',', '.'));
+}
+
+/** Typed goal as ml: litres allowed in ml mode ("2.5"), plain ounces in oz. */
+function goalTextToMl(text: string, units: Units): number {
+  return units === 'oz' ? amountToMl(parseNumber(text), 'oz') : goalInputToMl(text);
 }
 
 function Chip(props: {
@@ -127,11 +140,19 @@ export default function SettingsScreen(props: {
   const [weightDraft, setWeightDraft] = useState(() =>
     String(weightFromKg(settings.weightKg, settings.units))
   );
-  const [goalDraft, setGoalDraft] = useState(() => String(settings.goalMl));
+  // Every field shows the selected units (lb + oz, or kg + ml); storage is
+  // kg and ml, so changeUnits re-seeds all of them.
+  const [goalDraft, setGoalDraft] = useState(() =>
+    String(mlToAmount(settings.goalMl, settings.units))
+  );
   const [cupDrafts, setCupDrafts] = useState<string[]>(() =>
-    settings.cupSizesMl.map((ml) => String(ml))
+    settings.cupSizesMl.map((ml) => String(mlToAmount(ml, settings.units)))
+  );
+  const [bottleDraft, setBottleDraft] = useState(() =>
+    settings.bottleMl ? String(mlToAmount(settings.bottleMl, settings.units)) : ''
   );
   const [permissionDenied, setPermissionDenied] = useState(false);
+  const [healthDenied, setHealthDenied] = useState(false);
   // If the user follows the hint to iOS Settings and grants permission there,
   // clear the hint when they come back — it would otherwise claim a problem
   // that no longer exists. Ref-gated so the listener only does work while the
@@ -218,13 +239,14 @@ export default function SettingsScreen(props: {
     ...pendingRef.current,
   });
 
+  const oz = settings.units === 'oz';
   const draftWeight = weightToKg(parseNumber(weightDraft), settings.units);
   const draftWeightValid =
     Number.isFinite(draftWeight) &&
     draftWeight >= MIN_WEIGHT_KG &&
     draftWeight <= MAX_WEIGHT_KG;
   // A typed goal the app will not accept — explained rather than ignored.
-  const draftGoal = goalInputToMl(goalDraft);
+  const draftGoal = goalTextToMl(goalDraft, settings.units);
   const goalOutOfRange =
     goalDraft.trim() !== '' &&
     !(
@@ -250,18 +272,21 @@ export default function SettingsScreen(props: {
     commitDebounced({ weightKg: value });
   };
 
-  /** The weight field follows the units (kg with ml, lb with oz). */
   const changeUnits = (units: Units): void => {
     if (units === settings.units) {
       return;
     }
-    setWeightDraft(String(weightFromKg(effectiveSettings().weightKg, units)));
+    const s = effectiveSettings();
+    setWeightDraft(String(weightFromKg(s.weightKg, units)));
+    setGoalDraft(String(mlToAmount(s.goalMl, units)));
+    setCupDrafts(s.cupSizesMl.map((ml) => String(mlToAmount(ml, units))));
+    setBottleDraft(s.bottleMl ? String(mlToAmount(s.bottleMl, units)) : '');
     commit({ units });
   };
 
   const onGoalChange = (text: string): void => {
     setGoalDraft(text);
-    const value = goalInputToMl(text);
+    const value = goalTextToMl(text, settings.units);
     if (!Number.isFinite(value) || value < MIN_GOAL_ML || value > MAX_GOAL_ML) {
       return;
     }
@@ -269,17 +294,16 @@ export default function SettingsScreen(props: {
   };
 
   const useSuggested = (): void => {
-    setGoalDraft(String(suggestedMl));
+    setGoalDraft(String(mlToAmount(suggestedMl, settings.units)));
     commit({ goalMl: suggestedMl });
   };
 
   const onCupChange = (index: number, text: string): void => {
     setCupDrafts((prev) => prev.map((d, i) => (i === index ? text : d)));
-    const value = parseNumber(text);
-    if (!Number.isFinite(value) || value < MIN_CUP_ML || value > MAX_CUP_ML) {
+    const ml = amountToMl(parseNumber(text), settings.units);
+    if (!Number.isFinite(ml) || ml < MIN_CUP_ML || ml > MAX_CUP_ML) {
       return;
     }
-    const ml = Math.round(value);
     // Base on effective (pending-inclusive) settings: editing cup 1 then cup 2
     // inside one debounce window must not lose cup 1's edit.
     const base = effectiveSettings();
@@ -290,6 +314,33 @@ export default function SettingsScreen(props: {
     const defaultCupMl =
       previous === base.defaultCupMl ? ml : base.defaultCupMl;
     commitDebounced({ cupSizesMl, defaultCupMl });
+  };
+
+  /** Empty turns "My bottle" off; a valid size turns it on. */
+  const onBottleChange = (text: string): void => {
+    setBottleDraft(text);
+    if (text.trim() === '') {
+      commitDebounced({ bottleMl: undefined });
+      return;
+    }
+    const ml = amountToMl(parseNumber(text), settings.units);
+    if (Number.isFinite(ml) && ml >= MIN_BOTTLE_ML && ml <= MAX_BOTTLE_ML) {
+      commitDebounced({ bottleMl: ml });
+    }
+  };
+
+  const onToggleHealth = async (on: boolean): Promise<void> => {
+    if (!on) {
+      setHealthDenied(false);
+      commit({ healthEnabled: false });
+      return;
+    }
+    const granted = await requestHealthAccess();
+    setHealthDenied(!granted);
+    if (granted) {
+      count({ health: 1 });
+    }
+    commit({ healthEnabled: granted });
   };
 
   const onToggleReminders = async (value: boolean): Promise<void> => {
@@ -409,7 +460,7 @@ export default function SettingsScreen(props: {
           maxFontSizeMultiplier={1.5}
           style={[styles.label, styles.labelSpaced, { color: theme.textSecondary }]}
         >
-          {t.settings.goalLabel}
+          {oz ? t.onboarding.goalLabel('oz') : t.settings.goalLabel}
         </Text>
         <TextInput
           value={goalDraft}
@@ -417,9 +468,11 @@ export default function SettingsScreen(props: {
           keyboardType="decimal-pad"
           maxLength={5}
           maxFontSizeMultiplier={1.5}
-          placeholder="2500 / 2.5"
+          placeholder={oz ? '85' : '2500 / 2.5'}
           placeholderTextColor={theme.textSecondary}
-          accessibilityLabel={t.settings.goalA11y}
+          accessibilityLabel={
+            oz ? t.onboarding.goalA11y(t.fields.unitNameOz) : t.settings.goalA11y
+          }
           style={[
             styles.input,
             {
@@ -434,10 +487,16 @@ export default function SettingsScreen(props: {
             maxFontSizeMultiplier={1.5}
             style={[styles.note, { color: theme.danger }]}
           >
-            {t.settings.goalRange(
-              MIN_GOAL_ML.toLocaleString(),
-              MAX_GOAL_ML.toLocaleString()
-            )}
+            {oz
+              ? t.onboarding.goalRange(
+                  mlToAmount(MIN_GOAL_ML, 'oz').toLocaleString(),
+                  mlToAmount(MAX_GOAL_ML, 'oz').toLocaleString(),
+                  'oz'
+                )
+              : t.settings.goalRange(
+                  MIN_GOAL_ML.toLocaleString(),
+                  MAX_GOAL_ML.toLocaleString()
+                )}
           </Text>
         )}
       </Section>
@@ -512,7 +571,7 @@ export default function SettingsScreen(props: {
           maxFontSizeMultiplier={1.5}
           style={[styles.label, { color: theme.textSecondary }]}
         >
-          {t.settings.presetSizes}
+          {oz ? t.settings.presetSizesOz : t.settings.presetSizes}
         </Text>
         <View style={styles.cupRow}>
           {cupDrafts.map((draft, index) => (
@@ -523,9 +582,11 @@ export default function SettingsScreen(props: {
               keyboardType="number-pad"
               maxLength={4}
               maxFontSizeMultiplier={1.5}
-              placeholder="250"
+              placeholder={oz ? '8' : '250'}
               placeholderTextColor={theme.textSecondary}
-              accessibilityLabel={t.settings.cupA11y(index + 1)}
+              accessibilityLabel={
+                oz ? t.settings.cupA11yOz(index + 1) : t.settings.cupA11y(index + 1)
+              }
               style={[
                 styles.input,
                 styles.cupInput,
@@ -565,6 +626,24 @@ export default function SettingsScreen(props: {
         >
           {t.settings.cupNote}
         </Text>
+
+        <Text maxFontSizeMultiplier={1.5} style={[styles.label, styles.labelSpaced, { color: theme.textSecondary }]}>
+          {t.settings.bottleLabel(oz ? 'oz' : 'ml')}
+        </Text>
+        <TextInput
+          value={bottleDraft}
+          onChangeText={onBottleChange}
+          keyboardType="number-pad"
+          maxLength={4}
+          maxFontSizeMultiplier={1.5}
+          placeholder={oz ? '25' : '750'}
+          placeholderTextColor={theme.textSecondary}
+          accessibilityLabel={t.settings.bottleA11y(oz ? t.fields.unitNameOz : t.fields.unitNameMl)}
+          style={[styles.input, { color: theme.text, borderColor: theme.border, backgroundColor: theme.background }]}
+        />
+        <Text maxFontSizeMultiplier={1.5} style={[styles.note, { color: theme.textSecondary }]}>
+          {t.settings.bottleNote}
+        </Text>
       </Section>
 
       <Section theme={theme} title={t.settings.sectionReminders}>
@@ -590,7 +669,44 @@ export default function SettingsScreen(props: {
             {t.settings.enableInIosSettings}
           </Text>
         )}
+        {settings.remindersEnabled && (
+          <>
+            <View style={[styles.switchRow, { marginTop: 14 }]}>
+              <Text maxFontSizeMultiplier={1.5} style={[styles.switchLabel, { color: theme.text }]}>
+                {t.settings.quietMode}
+              </Text>
+              <Switch
+                value={settings.quietMode === true}
+                onValueChange={(quietMode) => commit({ quietMode })}
+                accessibilityLabel={t.settings.quietMode}
+                trackColor={{ false: theme.border, true: theme.accent }}
+              />
+            </View>
+            <Text maxFontSizeMultiplier={1.5} style={[styles.note, { color: theme.textSecondary }]}>
+              {t.settings.quietNote(hourLabel(QUIET_CHECK_MINUTES / 60))}
+            </Text>
+          </>
+        )}
       </Section>
+
+      {healthAvailable() && (
+        <Section theme={theme} title={t.settings.health.toUpperCase()}>
+          <View style={styles.switchRow}>
+            <Text maxFontSizeMultiplier={1.5} style={[styles.switchLabel, { color: theme.text }]}>
+              {t.settings.health}
+            </Text>
+            <Switch
+              value={settings.healthEnabled === true}
+              onValueChange={(on) => void onToggleHealth(on)}
+              accessibilityLabel={t.settings.health}
+              trackColor={{ false: theme.border, true: theme.accent }}
+            />
+          </View>
+          <Text maxFontSizeMultiplier={1.5} style={[styles.note, { color: healthDenied ? theme.danger : theme.textSecondary }]}>
+            {healthDenied ? t.settings.healthDenied : t.settings.healthNote}
+          </Text>
+        </Section>
+      )}
 
       <Section theme={theme} title={t.settings.sectionAbout}>
         <Text

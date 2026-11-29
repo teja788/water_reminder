@@ -63,8 +63,11 @@ export default function ProgressBottle(props: {
   units: Units;
   /** Height Home measured for the gauge area; 0 until the first layout pass. */
   availableHeight: number;
+  /** Share of the goal steady sipping since wake-up would reach by now (0–1), or
+   *  null outside waking hours. Drawn as a faint tick: context, never a warning. */
+  paceRatio?: number | null;
 }): React.JSX.Element {
-  const { theme, totalMl, goalMl, units, availableHeight } = props;
+  const { theme, totalMl, goalMl, units, availableHeight, paceRatio = null } = props;
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
   const isTablet = Math.min(windowWidth, windowHeight) >= TABLET_MIN_SIDE;
   const textBlock = isTablet ? TEXT_BLOCK_HEIGHT_TABLET : TEXT_BLOCK_HEIGHT;
@@ -88,6 +91,9 @@ export default function ProgressBottle(props: {
   // A corrupt persisted goal (0/NaN) would otherwise animate toward NaN.
   const ratio = goalMl > 0 ? Math.min(totalMl / goalMl, 1) : 0;
   const percent = Math.round(ratio * 100);
+  // Hidden once the goal is met or the day's pace is complete.
+  const showPace = paceRatio !== null && paceRatio > 0 && paceRatio < 1 && ratio < 1;
+  const paceY = BOTTOM_Y - (paceRatio ?? 0) * (BOTTOM_Y - TOP_Y);
 
   // SVG attributes cannot use the native driver.
   const fillAnim = useRef(new Animated.Value(ratio)).current;
@@ -122,10 +128,10 @@ export default function ProgressBottle(props: {
     <View
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={t.bottle.progressA11y(
-        formatAmount(totalMl, units),
-        formatAmount(goalMl, units)
-      )}
+      accessibilityLabel={
+        t.bottle.progressA11y(formatAmount(totalMl, units), formatAmount(goalMl, units)) +
+        (showPace ? `. ${t.bottle.paceA11y(`${Math.round((paceRatio ?? 0) * 100)}%`)}` : '')
+      }
       accessibilityValue={{ min: 0, max: goalMl > 0 ? goalMl : 0, now: totalMl }}
       style={styles.container}
     >
@@ -187,6 +193,16 @@ export default function ProgressBottle(props: {
             strokeLinecap="round"
             opacity={0.5}
           />
+
+          {showPace && (
+            <Path
+              d={`M 138 ${paceY} L 156 ${paceY}`}
+              stroke={theme.bottleOutline}
+              strokeWidth={3}
+              strokeLinecap="round"
+              opacity={0.45}
+            />
+          )}
 
           {/* Outline */}
           <Path

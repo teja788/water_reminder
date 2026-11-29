@@ -9,9 +9,11 @@ import {
   PACE_LIMIT_ML,
 } from '../logic/intake';
 
-/** One page per UI language: site/hydration.html (en), site/hydration-<lang>.html. */
+/** site/hydration.html (en) and site/hydration-<lang>.html for these; English
+ *  for every other UI language until its page exists (a link must not 404). */
+const PAGE_LANGS = ['de', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'tr', 'zh'];
 const LEARN_MORE_URL = `https://teja788.github.io/water_reminder/hydration${
-  lang === 'en' ? '' : `-${lang}`
+  PAGE_LANGS.includes(lang) ? `-${lang}` : ''
 }.html`;
 
 /** Adequate-intake range quoted in the daily notice: EFSA's 2.0–2.5 L and the

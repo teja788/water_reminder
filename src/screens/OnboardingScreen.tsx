@@ -19,16 +19,16 @@ import {
   Units,
 } from '../types';
 import {
+  amountToMl as toMl,
   calcGoalMl,
   formatAmount,
-  mlToOz,
+  mlToAmount as fromMl,
   weightFromKg,
   weightToKg,
 } from '../logic/hydration';
 import { requestNotificationPermission } from '../notifications';
 import { defaultUnits, hourLabel, t } from '../i18n';
 
-const ML_PER_OZ = 29.5735;
 /** Whole hours only — these ranges guarantee sleep > wake by construction. */
 const WAKE_HOURS = [5, 6, 7, 8, 9, 10, 11, 12];
 const SLEEP_HOURS = [18, 19, 20, 21, 22, 23];
@@ -48,15 +48,6 @@ const ACTIVITIES: Array<{ id: ActivityLevel; label: string }> = [
 /** Number('') is 0, not NaN — every caller also range-checks the result. */
 function parseNumber(text: string): number {
   return Number(text.trim().replace(',', '.'));
-}
-
-/** The goal field is typed in the selected units; storage is always ml. */
-function toMl(value: number, units: Units): number {
-  return units === 'oz' ? Math.round(value * ML_PER_OZ) : Math.round(value);
-}
-
-function fromMl(ml: number, units: Units): number {
-  return units === 'oz' ? Math.round(mlToOz(ml)) : ml;
 }
 
 /** Shown instead of silently ignoring a goal the app will not accept. */

@@ -3,7 +3,7 @@
     "name": "Water Reminder",
     "slug": "water_reminder",
     "owner": "seeker88",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -11,9 +11,15 @@
       "supportsTablet": true,
       "appStoreUrl": "https://apps.apple.com/app/id6801325939",
       "bundleIdentifier": "com.teja788.waterreminder",
+      "appleTeamId": "9WU98AXT3W",
       "buildNumber": "6",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSHealthUpdateUsageDescription": "Sip saves the water you log to Apple Health when you turn this on in Settings.",
+        "NSHealthShareUsageDescription": "Sip does not read your health data. It only saves the water you log."
+      },
+      "entitlements": {
+        "com.apple.developer.healthkit": true
       }
     },
     "android": {
@@ -48,17 +54,47 @@
         {
           "supportedLocales": [
             "en",
+            "ar",
+            "bn",
+            "ca",
+            "cs",
+            "da",
             "de",
+            "el",
             "es",
+            "fi",
             "fr",
+            "gu",
+            "he",
             "hi",
+            "hr",
+            "hu",
+            "id",
             "it",
             "ja",
+            "kn",
             "ko",
+            "ml",
+            "mr",
+            "ms",
+            "nb",
             "nl",
+            "or",
+            "pa",
             "pl",
             "pt",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sv",
+            "ta",
+            "te",
+            "th",
             "tr",
+            "uk",
+            "ur",
+            "vi",
             "zh-Hant"
           ]
         }
@@ -82,7 +118,8 @@
             }
           ]
         }
-      ]
+      ],
+      "@bacons/apple-targets"
     ],
     "extra": {
       "eas": {

@@ -15,12 +15,20 @@ export const es: Strings = {
     widgetTipTitle: 'Registra desde la pantalla de inicio',
     widgetTipBody: 'Mantén pulsada la pantalla de inicio, toca Editar o + y añade el widget de Sip.',
     widgetTipDismiss: 'Entendido',
+    todayList: 'Bebidas de hoy',
+    quietTitle: 'Ya tienes el hábito',
+    quietBody: (time: string) =>
+      `Alcanzas tu meta casi todos los días. Sip puede pasar a modo tranquilo: un solo aviso a las ${time}, solo si vas por debajo de la mitad de tu meta.`,
+    quietYes: 'Activar modo tranquilo',
+    quietNo: 'Mantener recordatorios',
+    bottles: (done: string, total: string) => `${done} de ${total} botellas`,
   },
 
   bottle: {
     goalReached: '¡Meta alcanzada! 🎉',
     ofGoal: (goal: string) => `de ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} de ${goal}`,
+    paceA11y: (percent: string) => `A un ritmo constante, ahora irías cerca del ${percent}`,
   },
 
   log: {
@@ -57,6 +65,12 @@ export const es: Strings = {
       `${date}${isToday ? ', hoy' : ''}: ${amount}${met ? ', meta cumplida' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', meta cumplida' : ''}`,
+    weekCount: (met: number) => `Meta cumplida ${met} de los últimos 7 días`,
+    restKept: 'Un día perdido a la semana no rompe tu racha',
+    section30: 'ÚLTIMOS 30 DÍAS',
+    restLegend: 'Día con anillo = día de descanso, racha intacta',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, día de descanso, racha intacta`,
+    openDayHint: 'Muestra las bebidas de este día',
   },
 
   onboarding: {
@@ -73,6 +87,14 @@ export const es: Strings = {
     start: 'Empezar',
     permissionNote:
       'Te pediremos permiso para enviarte notificaciones, así los recordatorios te llegarán.',
+  },
+
+  day: {
+    empty: 'Nada registrado este día.',
+    add: 'Añadir una bebida',
+    addA11y: (amount: string) => `Añadir ${amount} a este día`,
+    deleteA11y: (amount: string, time: string) => `Eliminar ${amount} de las ${time}`,
+    done: 'Listo',
   },
 
   settings: {
@@ -93,10 +115,20 @@ export const es: Strings = {
     unitsNote: 'Solo cambia cómo se muestran las cantidades. Todo se guarda en ml.',
     presetSizes: 'Tamaños predefinidos (ml)',
     cupA11y: (index: number) => `Tamaño del vaso ${index} en mililitros`,
+    presetSizesOz: 'Tamaños predefinidos (oz)',
+    cupA11yOz: (index: number) => `Tamaño del vaso ${index} en onzas`,
     defaultCup: 'Vaso predeterminado',
     defaultCupA11y: (amount: string) => `Vaso predeterminado ${amount}`,
     cupNote: 'Se registra al tocar el botón de añadir rápido en un recordatorio.',
+    bottleLabel: (units: string) => `Mi botella (${units})`,
+    bottleA11y: (unitName: string) => `Tamaño de tu botella en ${unitName}`,
+    bottleNote: 'Registra media botella o una entera en Hoy. Déjalo vacío para usar vasos.',
     reminders: 'Recordatorios',
+    health: 'Salud',
+    healthNote: 'Guarda en Salud el agua que registras. Sip nunca lee tus datos de salud.',
+    healthDenied: 'Permite Sip en la app Salud: Compartir → Apps → Sip.',
+    quietMode: 'Modo tranquilo',
+    quietNote: (time: string) => `Un solo aviso a las ${time}, solo si vas por debajo de la mitad de tu meta.`,
     enableInIosSettings: 'Activa las notificaciones en los Ajustes de iOS',
     version: (version: string) => `Versión ${version}`,
     privacyNote: 'Tus bebidas y ajustes se quedan en este dispositivo. Solo se envían recuentos de uso anónimos.',

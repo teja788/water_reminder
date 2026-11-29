@@ -1,7 +1,7 @@
 // Streak grace day + rating-prompt policy.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentStreak } from '../hydration';
+import { currentStreak, streakDetails } from '../hydration';
 import { MIN_GAP_MS, shouldRequestReview } from '../review';
 import { DrinkEntry } from '../../types';
 
@@ -54,4 +54,14 @@ test('review: 120-day gap, and a backwards clock never mutes it', () => {
   assert.equal(ask(GOAL, 3, 1e12 - MIN_GAP_MS), true);
   assert.equal(ask(GOAL, 3, 1e12 + 1000), true);
   assert.equal(shouldRequestReview({ todayTotalMl: 0, goalMl: 0, goalDays: 9, state: { lastPromptedAt: null }, now: 1 }), false);
+});
+
+test('streak: forgiven days are reported for History', () => {
+  const d = (back: number) => {
+    const x = new Date(2026, 10, 27 - back);
+    return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  };
+  assert.deepEqual(streakDetails(history('xx.xx..'), GOAL, NOW).forgiven, [d(2)]);
+  assert.deepEqual(streakDetails(history('xxx.'), GOAL, NOW).forgiven, []);
+  assert.deepEqual(streakDetails(history('..'), GOAL, NOW).forgiven, []);
 });

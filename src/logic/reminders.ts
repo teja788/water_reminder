@@ -27,6 +27,13 @@ const CUTOFF_GRACE_MINUTES = 30;
  *  morning-only logging must not end every day's reminders at breakfast. */
 const CUTOFF_FLOOR_BEFORE_SLEEP_MINUTES = 4 * 60;
 
+/** Quiet mode's single check: 4 PM, and only while under this share of the goal. */
+export const QUIET_CHECK_MINUTES = 16 * 60;
+const QUIET_UNDER_SHARE = 0.5;
+/** Offer quiet mode once the goal was met on this many of the last QUIET_LOOKBACK_DAYS days. */
+const QUIET_OFFER_DAYS = 10;
+const QUIET_LOOKBACK_DAYS = 14;
+
 /** The given day at `minutes` past local midnight. */
 function atMinutes(day: Date, minutes: number): Date {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, minutes);
@@ -130,6 +137,12 @@ export function computeTodayReminderTimes(
   if (remainingMl <= 0) {
     return [];
   }
+  if (settings.quietMode) {
+    // Every log reschedules, so crossing half the goal before 4 PM cancels it.
+    const check = atMinutes(now, QUIET_CHECK_MINUTES).getTime();
+    const under = settings.goalMl - remainingMl < settings.goalMl * QUIET_UNDER_SHARE;
+    return under && check > now.getTime() && check >= snoozedUntil ? [new Date(check)] : [];
+  }
   const start = Math.max(
     now.getTime() + START_DELAY_MS,
     atMinutes(now, settings.wakeMinutes).getTime(),
@@ -158,8 +171,45 @@ export function computeTomorrowReminderTimes(
     return [];
   }
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  if (settings.quietMode) {
+    return [atMinutes(tomorrow, QUIET_CHECK_MINUTES)];
+  }
   const start = atMinutes(tomorrow, settings.wakeMinutes).getTime() + 60 * MINUTE_MS;
   const end = endOfReminders(tomorrow, settings, entries);
   const wanted = Math.ceil(settings.goalMl / settings.defaultCupMl);
   return spread(start, end, wanted);
+}
+
+/** A drink counts as prompted when a reminder was due in the hour before it. */
+export function wasPrompted(reminderTimes: number[], now: number): boolean {
+  return reminderTimes.some((t) => t <= now && now - t <= 60 * MINUTE_MS);
+}
+
+/**
+ * Quiet autonomy: someone who has the habit gets offered to stop the daytime
+ * reminders (one 4 PM check stays). True when, on QUIET_OFFER_DAYS of the last
+ * QUIET_LOOKBACK_DAYS finished days, the goal was met OR a drink was logged in
+ * the app before any reminder asked for it (`selfLedDays`, day keys).
+ */
+export function quietModeEarned(
+  entries: DrinkEntry[],
+  goalMl: number,
+  now: Date,
+  selfLedDays: string[] = []
+): boolean {
+  if (!(goalMl > 0)) {
+    return false;
+  }
+  let met = 0;
+  let selfLed = 0;
+  for (let back = 1; back <= QUIET_LOOKBACK_DAYS; back++) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+    if (totalForDay(entries, day.getTime()) >= goalMl) {
+      met++;
+    }
+    if (selfLedDays.includes(dayKey(day.getTime()))) {
+      selfLed++;
+    }
+  }
+  return met >= QUIET_OFFER_DAYS || selfLed >= QUIET_OFFER_DAYS;
 }

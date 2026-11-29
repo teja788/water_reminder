@@ -1,0 +1,192 @@
+import type { Strings } from './en';
+
+export const vi: Strings = {
+  tabs: {
+    today: 'Hôm nay',
+    history: 'Lịch sử',
+    settings: 'Cài đặt',
+  },
+
+  home: {
+    remindersOff: 'Đã tắt nhắc nhở',
+    doneForToday: 'Xong cho hôm nay — không nhắc nữa',
+    nextReminder: (time: string) => `Lần nhắc tiếp theo khoảng ${time}`,
+    noneTonight: 'Tối nay không nhắc nữa — hẹn mai nhé',
+    widgetTipTitle: 'Ghi từ Màn hình chính',
+    widgetTipBody: 'Chạm và giữ Màn hình chính, chạm vào Sửa hoặc +, rồi thêm tiện ích Sip.',
+    widgetTipDismiss: 'Đã hiểu',
+    todayList: 'Lần uống hôm nay',
+    quietTitle: 'Bạn đã tạo được thói quen',
+    quietBody: (time: string) =>
+      `Bạn đạt mục tiêu hầu hết các ngày. Sip có thể im lặng: chỉ kiểm tra một lần lúc ${time}, và chỉ khi bạn chưa đạt nửa mục tiêu.`,
+    quietYes: 'Bật im lặng',
+    quietNo: 'Giữ nhắc nhở',
+    bottles: (done: string, total: string) => `${done} trên ${total} bình`,
+  },
+
+  bottle: {
+    goalReached: 'Đạt mục tiêu! 🎉',
+    ofGoal: (goal: string) => `trên ${goal}`,
+    progressA11y: (total: string, goal: string) => `${total} trên ${goal}`,
+    paceA11y: (percent: string) => `Nếu uống đều, giờ này bạn đã đạt khoảng ${percent}`,
+  },
+
+  log: {
+    custom: 'Khác…',
+    undoLast: 'Hoàn tác',
+    customTitle: 'Lượng tùy chỉnh',
+    cancel: 'Hủy',
+    submit: 'Ghi',
+    amountInMl: 'Lượng tính bằng mililít',
+    amountInOz: 'Lượng tính bằng ounce',
+    logAmountA11y: (amount: string) => `Ghi ${amount}`,
+    customA11y: 'Ghi một lượng tùy chỉnh',
+    undoA11y: 'Hoàn tác lần uống gần nhất',
+    closeCustomA11y: 'Đóng lượng tùy chỉnh',
+    submitA11y: 'Ghi lượng tùy chỉnh',
+  },
+
+  history: {
+    title: 'Lịch sử',
+    streak: (days: number) => `🔥 Chuỗi ${days} ngày`,
+    noStreak: 'Bắt đầu chuỗi ngày của bạn từ hôm nay',
+    sectionWeek: '7 NGÀY QUA',
+    sectionAll: 'TOÀN BỘ LỊCH SỬ',
+    emptyWeek: 'Tuần này chưa ghi lần uống nào',
+    emptyAll: 'Chưa có gì. Các ngày của bạn sẽ hiện ở đây.',
+    legend: (goal: string) => `Xanh lá = đạt mục tiêu ${goal}/ngày`,
+    showEarlier: (hidden: number) => `Xem các ngày trước (${hidden})`,
+    showEarlierA11y: (hidden: number) => `Xem các ngày trước, còn ${hidden} ngày`,
+    barA11y: (date: string, amount: string, isToday: boolean, met: boolean) =>
+      `${date}${isToday ? ', hôm nay' : ''}: ${amount}${met ? ', đạt mục tiêu' : ''}`,
+    rowA11y: (date: string, amount: string, met: boolean) =>
+      `${date}: ${amount}${met ? ', đạt mục tiêu' : ''}`,
+    weekCount: (met: number) => `Đạt mục tiêu ${met} trong 7 ngày qua`,
+    restKept: 'Lỡ một ngày mỗi tuần vẫn giữ được chuỗi',
+    section30: '30 NGÀY QUA',
+    restLegend: 'Ngày có vòng = ngày nghỉ, vẫn giữ chuỗi',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, ngày nghỉ, vẫn giữ chuỗi`,
+    openDayHint: 'Hiện các lần uống trong ngày này',
+  },
+
+  onboarding: {
+    title: 'Cùng đặt mục tiêu mỗi ngày',
+    subtitle: 'Vài thông tin thôi là bạn sẵn sàng uống nước.',
+    suggestedGoal: 'Mục tiêu gợi ý mỗi ngày',
+    changeBelow: 'Bạn có thể đổi ở bên dưới nếu muốn mục tiêu riêng.',
+    enterWeight: 'Nhập cân nặng để xem gợi ý.',
+    goalLabel: (units: string) => `Mục tiêu mỗi ngày (${units})`,
+    goalA11y: (unitName: string) => `Mục tiêu mỗi ngày tính bằng ${unitName}`,
+    goalRange: (min: string, max: string, units: string) =>
+      `Nhập mục tiêu từ ${min} đến ${max} ${units}`,
+    unitsLabel: 'Đơn vị',
+    start: 'Bắt đầu',
+    permissionNote:
+      'Chúng tôi sẽ xin quyền gửi thông báo để lời nhắc đến được với bạn.',
+  },
+
+  day: {
+    empty: 'Ngày này chưa ghi gì.',
+    add: 'Thêm lần uống',
+    addA11y: (amount: string) => `Thêm ${amount} vào ngày này`,
+    deleteA11y: (amount: string, time: string) => `Xóa ${amount} lúc ${time}`,
+    done: 'Xong',
+  },
+
+  settings: {
+    title: 'Cài đặt',
+    sectionGoal: 'MỤC TIÊU MỖI NGÀY',
+    sectionUnits: 'ĐƠN VỊ',
+    sectionSchedule: 'LỊCH TRÌNH',
+    sectionCups: 'LY',
+    sectionReminders: 'NHẮC NHỞ',
+    sectionAbout: 'GIỚI THIỆU',
+    suggested: 'Gợi ý',
+    useSuggested: 'Dùng gợi ý',
+    useSuggestedA11y: 'Dùng mục tiêu gợi ý',
+    goalLabel: 'Mục tiêu mỗi ngày (ml / L)',
+    goalA11y: 'Mục tiêu mỗi ngày tính bằng mililít',
+    goalRange: (min: string, max: string) =>
+      `Nhập mục tiêu từ ${min} đến ${max} ml`,
+    unitsNote: 'Chỉ thay đổi cách hiển thị. Mọi thứ vẫn được lưu bằng ml.',
+    presetSizes: 'Cỡ ly có sẵn (ml)',
+    cupA11y: (index: number) => `Cỡ ly ${index} tính bằng mililít`,
+    presetSizesOz: 'Cỡ ly có sẵn (oz)',
+    cupA11yOz: (index: number) => `Cỡ ly ${index} tính bằng ounce`,
+    defaultCup: 'Ly mặc định',
+    defaultCupA11y: (amount: string) => `Ly mặc định ${amount}`,
+    cupNote: 'Được ghi khi bạn chạm nút ghi nhanh trên lời nhắc.',
+    bottleLabel: (units: string) => `Bình của tôi (${units})`,
+    bottleA11y: (unitName: string) => `Dung tích bình của bạn tính bằng ${unitName}`,
+    bottleNote: 'Ghi nửa bình hoặc cả bình ở tab Hôm nay. Để trống nếu muốn dùng ly.',
+    reminders: 'Nhắc nhở',
+    health: 'Apple Sức khỏe',
+    healthNote: 'Lưu lượng nước bạn ghi vào Apple Sức khỏe. Sip không bao giờ đọc dữ liệu sức khỏe của bạn.',
+    healthDenied: 'Cho phép Sip trong ứng dụng Sức khỏe: Chia sẻ → Ứng dụng → Sip.',
+    quietMode: 'Chế độ im lặng',
+    quietNote: (time: string) => `Chỉ kiểm tra một lần lúc ${time}, khi bạn chưa đạt nửa mục tiêu.`,
+    enableInIosSettings: 'Bật thông báo trong Cài đặt iOS',
+    version: (version: string) => `Phiên bản ${version}`,
+    privacyNote: 'Dữ liệu uống nước và cài đặt của bạn chỉ lưu trên thiết bị này. Chỉ số liệu sử dụng ẩn danh được gửi đi.',
+    rate: 'Đánh giá Sip',
+    rateA11y: 'Đánh giá Sip trên App Store',
+  },
+
+  fields: {
+    weightLabel: 'Cân nặng của bạn (kg)',
+    weightA11y: 'Cân nặng của bạn tính bằng kilôgam',
+    weightLabelLb: 'Cân nặng của bạn (lb)',
+    weightA11yLb: 'Cân nặng của bạn tính bằng pound',
+    activityLabel: 'Mức độ vận động',
+    sedentary: 'Ít vận động',
+    moderate: 'Vừa phải',
+    active: 'Năng động',
+    wakeLabel: 'Tôi thức dậy khoảng',
+    sleepLabel: 'Tôi đi ngủ khoảng',
+    wakeA11y: (time: string) => `Thức dậy lúc ${time}`,
+    sleepA11y: (time: string) => `Đi ngủ lúc ${time}`,
+    showMl: 'Hiển thị bằng mililít',
+    showOz: 'Hiển thị bằng ounce',
+    unitNameMl: 'mililít',
+    unitNameOz: 'ounce',
+  },
+
+  widget: {
+    add: (amount: string) => `+${amount}`,
+    toGo: (amount: string) => `Còn ${amount}`,
+    done: 'Đạt mục tiêu',
+  },
+
+  notice: {
+    paceTitle: 'Chậm lại một chút',
+    paceBody: (limit: string) =>
+      `Đó là hơn ${limit} trong một giờ qua. Thận chỉ đào thải được khoảng chừng đó mỗi giờ, và uống nhanh hơn sẽ làm loãng natri trong máu. Nhấp từng ngụm đều đặn sẽ nhẹ nhàng cho cơ thể hơn là uống ừng ực.`,
+    paceTail: 'Thấy đau đầu, buồn nôn hay đầu óc mơ hồ? Hãy hỏi ý kiến bác sĩ.',
+    dailyTitle: 'Hôm nay uống nhiều rồi đó',
+    dailyBody: (total: string, low: string, high: string) =>
+      `Hôm nay đã ghi hơn ${total}. Phần lớn khuyến nghị nằm trong khoảng ${low} đến ${high} mỗi ngày, tính cả thức ăn — nhiều hơn cũng không sao nếu bạn ra nhiều mồ hôi. Từ giờ, cứ để cơn khát dẫn đường.`,
+    learnMore: 'Vì sao điều này quan trọng',
+    learnMoreA11y: 'Vì sao điều này quan trọng — mở một trang web',
+  },
+
+  notifications: {
+    quickLog: (amount: string) => `Ghi ${amount}`,
+    snooze: 'Để sau (1 giờ)',
+    messages: [
+      ['Đến giờ uống nước 💧', 'Một ly nước bây giờ để giữ đúng nhịp nhé.'],
+      ['Uống nước chưa?', 'Cơ thể sẽ cảm ơn bạn vì một ngụm nước.'],
+      ['Nghỉ tay uống nước', 'Từng ngụm nhỏ, khác biệt lớn.'],
+      ['Khát chưa nè?', 'Giờ mà có ly nước thì tuyệt.'],
+      ['Cứ thế nhé', 'Bạn đang gần mục tiêu hôm nay hơn bạn nghĩ.'],
+      ['Nhấp một ngụm', 'Dành chút thời gian uống nước nào.'],
+      ['Giờ uống nước rồi', 'Một ly bây giờ đỡ hơn phải uống bù sau.'],
+      ['Luôn tươi tỉnh', 'Một chút nước, cả ngày sảng khoái.'],
+    ] as Array<[string, string]>,
+    softMessages: [
+      ['Lát nữa nhắc nhé', 'Lúc nào rảnh, uống một ly nước nhé.'],
+      ['Không vội đâu', 'Uống khi tiện. Chúng tôi sẽ nhắc khẽ thôi.'],
+      ['Vẫn ở đây', 'Một chút nước, khi nào bạn sẵn sàng.'],
+      ['Nhắc nhẹ thôi', 'Hôm nay bận à? Chúng tôi sẽ nhắc thưa hơn.'],
+    ] as Array<[string, string]>,
+  },
+};

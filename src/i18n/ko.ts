@@ -15,12 +15,20 @@ export const ko: Strings = {
     widgetTipTitle: '홈 화면에서 바로 기록',
     widgetTipBody: '홈 화면을 길게 누른 뒤 편집 또는 +를 탭하고 Sip 위젯을 추가하세요.',
     widgetTipDismiss: '확인',
+    todayList: '오늘 마신 기록',
+    quietTitle: '습관이 자리 잡았어요',
+    quietBody: (time: string) =>
+      `대부분의 날에 목표를 달성하고 있어요. 조용 모드로 바꾸면 ${time}에 한 번만 확인하고, 목표의 절반이 안 될 때만 알려 드려요.`,
+    quietYes: '조용 모드 켜기',
+    quietNo: '알림 계속 받기',
+    bottles: (done: string, total: string) => `물병 ${total}병 중 ${done}병`,
   },
 
   bottle: {
     goalReached: '목표 달성! 🎉',
     ofGoal: (goal: string) => `/ ${goal}`,
     progressA11y: (total: string, goal: string) => `${goal} 중 ${total}`,
+    paceA11y: (percent: string) => `꾸준한 속도라면 지금쯤 ${percent} 정도예요`,
   },
 
   log: {
@@ -53,6 +61,12 @@ export const ko: Strings = {
       `${date}${isToday ? ', 오늘' : ''}: ${amount}${met ? ', 목표 달성' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', 목표 달성' : ''}`,
+    weekCount: (met: number) => `최근 7일 중 ${met}일 목표 달성`,
+    restKept: '일주일에 하루는 놓쳐도 연속 기록이 이어져요',
+    section30: '최근 30일',
+    restLegend: '테두리 있는 날 = 쉬는 날, 연속 기록 유지',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, 쉬는 날, 연속 기록 유지`,
+    openDayHint: '이날 마신 기록을 보여 줘요',
   },
 
   onboarding: {
@@ -68,6 +82,14 @@ export const ko: Strings = {
     unitsLabel: '단위',
     start: '시작하기',
     permissionNote: '알림을 보내 드릴 수 있도록 알림 권한을 요청할게요.',
+  },
+
+  day: {
+    empty: '이날은 기록이 없어요.',
+    add: '기록 추가',
+    addA11y: (amount: string) => `이날에 ${amount} 추가`,
+    deleteA11y: (amount: string, time: string) => `${time}에 기록한 ${amount} 삭제`,
+    done: '완료',
   },
 
   settings: {
@@ -88,10 +110,20 @@ export const ko: Strings = {
     unitsNote: '양을 표시하는 단위만 바뀌어요. 모든 기록은 ml로 저장돼요.',
     presetSizes: '기본 용량(ml)',
     cupA11y: (index: number) => `컵 ${index} 용량(밀리리터)`,
+    presetSizesOz: '기본 용량(oz)',
+    cupA11yOz: (index: number) => `컵 ${index} 용량(온스)`,
     defaultCup: '기본 컵',
     defaultCupA11y: (amount: string) => `기본 컵 ${amount}`,
     cupNote: '알림에서 바로 기록 버튼을 누르면 이 양이 기록돼요.',
+    bottleLabel: (units: string) => `내 물병(${units})`,
+    bottleA11y: (unitName: string) => `내 물병 용량(${unitName})`,
+    bottleNote: '오늘 화면에서 물병 반 병이나 한 병을 기록할 수 있어요. 비워 두면 컵을 사용해요.',
     reminders: '알림',
+    health: '건강',
+    healthNote: '기록한 물을 건강 앱에 저장해요. Sip은 건강 데이터를 절대 읽지 않아요.',
+    healthDenied: '건강 앱에서 Sip을 허용하세요: 공유 → 앱 → Sip.',
+    quietMode: '조용 모드',
+    quietNote: (time: string) => `${time}에 한 번만 확인하고, 목표의 절반이 안 될 때만 알려 드려요.`,
     enableInIosSettings: 'iOS 설정에서 알림을 켜 주세요',
     version: (version: string) => `버전 ${version}`,
     privacyNote: '기록과 설정은 이 기기에만 저장돼요. 익명의 사용 횟수만 전송돼요.',

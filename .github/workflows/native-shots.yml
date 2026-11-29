@@ -1,0 +1,38 @@
+# App Store screenshots of the Apple Watch app on a real watchOS simulator, so the 4 GB dev Mac
+# never boots one. Runs on pushes to the ci-shots branch only.
+name: native-shots
+on:
+  push:
+    branches: [ci-shots]
+concurrency: { group: native-shots, cancel-in-progress: true }
+jobs:
+  watch:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lang: en, oz: "1" }
+          - { lang: pt-BR, oz: "0" }
+          - { lang: hi, oz: "0" }
+    name: watch-${{ matrix.lang }}
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            targets
+            scripts
+      - name: Screenshots
+        env:
+          DEVICE: "Apple Watch Series 10 (46mm)|Apple Watch Series 9 (45mm)|Apple Watch Ultra 2 (49mm)"
+          OUT: ${{ github.workspace }}/shots/watch-${{ matrix.lang }}
+          SIP_LANG: ${{ matrix.lang }}
+          SIP_OZ: ${{ matrix.oz }}
+        run: scripts/ci/watch/shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-watch-${{ matrix.lang }}
+          path: shots/watch-${{ matrix.lang }}
+          if-no-files-found: warn

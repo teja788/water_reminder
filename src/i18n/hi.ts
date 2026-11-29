@@ -20,12 +20,20 @@ export const hi: Strings = {
     widgetTipTitle: 'होम स्क्रीन से ही दर्ज करें',
     widgetTipBody: 'होम स्क्रीन को दबाकर रखें, संपादित करें या + पर टैप करें, फिर Sip विजेट जोड़ें।',
     widgetTipDismiss: 'ठीक है',
+    todayList: 'आज का पानी',
+    quietTitle: 'आदत बन गई है',
+    quietBody: (time: string) =>
+      `ज़्यादातर दिनों में आपका लक्ष्य पूरा हो जाता है। Sip अब शांत रह सकता है: ${time} पर बस एक रिमाइंडर, वह भी तभी जब आधा लक्ष्य भी पूरा न हुआ हो।`,
+    quietYes: 'शांत मोड चुनें',
+    quietNo: 'रिमाइंडर रहने दें',
+    bottles: (done: string, total: string) => `${total} में से ${done} बोतल`,
   },
 
   bottle: {
     goalReached: 'लक्ष्य पूरा! 🎉',
     ofGoal: (goal: string) => `${goal} में से`,
     progressA11y: (total: string, goal: string) => `${goal} में से ${total}`,
+    paceA11y: (percent: string) => `एक जैसी रफ़्तार से अब तक लगभग ${percent} हो जाता`,
   },
 
   log: {
@@ -58,6 +66,12 @@ export const hi: Strings = {
       `${date}${isToday ? ', आज' : ''}: ${amount}${met ? ', लक्ष्य पूरा' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', लक्ष्य पूरा' : ''}`,
+    weekCount: (met: number) => `पिछले 7 में से ${met} दिन लक्ष्य पूरा`,
+    restKept: 'हफ़्ते में एक दिन छूट जाए, तब भी आपकी लय बनी रहती है',
+    section30: 'पिछले 30 दिन',
+    restLegend: 'घेरे वाला दिन = आराम का दिन, लय बनी रही',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, आराम का दिन, लय बनी रही`,
+    openDayHint: 'इस दिन पिया गया पानी दिखाता है',
   },
 
   onboarding: {
@@ -73,6 +87,14 @@ export const hi: Strings = {
     unitsLabel: 'इकाई',
     start: 'शुरू करें',
     permissionNote: 'रिमाइंडर आप तक पहुँच सकें, इसलिए हम नोटिफ़िकेशन की अनुमति माँगेंगे।',
+  },
+
+  day: {
+    empty: 'इस दिन कुछ नहीं जोड़ा गया।',
+    add: 'पानी जोड़ें',
+    addA11y: (amount: string) => `इस दिन में ${amount} जोड़ें`,
+    deleteA11y: (amount: string, time: string) => `${time} का ${amount} हटाएँ`,
+    done: 'हो गया',
   },
 
   settings: {
@@ -92,10 +114,20 @@ export const hi: Strings = {
     unitsNote: 'सिर्फ़ मात्रा दिखाने का तरीका बदलता है। सब कुछ ml में सहेजा जाता है।',
     presetSizes: 'गिलास के साइज़ (ml)',
     cupA11y: (index: number) => `गिलास ${index} का साइज़ मिलीलीटर में`,
+    presetSizesOz: 'गिलास के साइज़ (oz)',
+    cupA11yOz: (index: number) => `गिलास ${index} का साइज़ औंस में`,
     defaultCup: 'डिफ़ॉल्ट गिलास',
     defaultCupA11y: (amount: string) => `डिफ़ॉल्ट गिलास: ${amount}`,
     cupNote: 'रिमाइंडर पर "जोड़ें" बटन दबाने पर यही मात्रा जुड़ती है।',
+    bottleLabel: (units: string) => `मेरी बोतल (${units})`,
+    bottleA11y: (unitName: string) => `आपकी बोतल का साइज़ ${unitName} में`,
+    bottleNote: 'आधी या पूरी बोतल "आज" टैब पर जोड़ें। गिलास से जोड़ने के लिए इसे खाली छोड़ें।',
     reminders: 'रिमाइंडर',
+    health: 'Apple स्वास्थ्य',
+    healthNote: 'आप जो पानी दर्ज करते हैं, वह Apple स्वास्थ्य में सेव होता है। Sip आपका स्वास्थ्य डेटा कभी नहीं पढ़ता।',
+    healthDenied: 'स्वास्थ्य ऐप में Sip को अनुमति दें: शेयरिंग → ऐप्स → Sip।',
+    quietMode: 'शांत मोड',
+    quietNote: (time: string) => `${time} पर बस एक रिमाइंडर, वह भी तभी जब आधा लक्ष्य भी पूरा न हुआ हो।`,
     enableInIosSettings: 'iOS सेटिंग्स में नोटिफ़िकेशन चालू करें',
     version: (version: string) => `वर्ज़न ${version}`,
     privacyNote: 'आपका रिकॉर्ड और सेटिंग्स इसी डिवाइस पर रहते हैं। सिर्फ़ इस्तेमाल के गुमनाम आँकड़े भेजे जाते हैं।',

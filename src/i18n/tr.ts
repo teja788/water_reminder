@@ -16,12 +16,20 @@ export const tr: Strings = {
     widgetTipTitle: 'Ana Ekran’dan kaydet',
     widgetTipBody: 'Ana Ekran’a dokunup basılı tut, Düzenle’ye veya +’ya dokun, sonra Sip widget’ını ekle.',
     widgetTipDismiss: 'Anladım',
+    todayList: 'Bugün içtiklerin',
+    quietTitle: 'Alışkanlığı kazandın',
+    quietBody: (time: string) =>
+      `Çoğu gün hedefine ulaşıyorsun. Sip sessize geçebilir: tek kontrol saati ${time}, o da yalnızca hedefinin yarısının altındaysan.`,
+    quietYes: 'Sessize geç',
+    quietNo: 'Hatırlatıcılar kalsın',
+    bottles: (done: string, total: string) => `${done} / ${total} şişe`,
   },
 
   bottle: {
     goalReached: 'Hedefe ulaştın! 🎉',
     ofGoal: (goal: string) => `/ ${goal}`,
     progressA11y: (total: string, goal: string) => `${goal} hedefinin ${total} kadarı tamamlandı`,
+    paceA11y: (percent: string) => `Düzenli bir tempoyla şu sıralar ${percent} civarında olurdun`,
   },
 
   log: {
@@ -54,6 +62,12 @@ export const tr: Strings = {
       `${date}${isToday ? ', bugün' : ''}: ${amount}${met ? ', hedefe ulaşıldı' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', hedefe ulaşıldı' : ''}`,
+    weekCount: (met: number) => `Son 7 günde ${met} gün hedefe ulaşıldı`,
+    restKept: 'Haftada bir gün kaçırsan da serin devam eder',
+    section30: 'SON 30 GÜN',
+    restLegend: 'Halkalı gün = dinlenme günü, seri korundu',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, dinlenme günü, seri korundu`,
+    openDayHint: 'Bu günün içeceklerini gösterir',
   },
 
   onboarding: {
@@ -70,6 +84,14 @@ export const tr: Strings = {
     start: 'Başla',
     permissionNote:
       'Hatırlatmalar sana ulaşabilsin diye bildirim izni isteyeceğiz.',
+  },
+
+  day: {
+    empty: 'Bu gün kayıt yok.',
+    add: 'İçecek kaydet',
+    addA11y: (amount: string) => `Bu güne ${amount} kaydet`,
+    deleteA11y: (amount: string, time: string) => `Saat ${time}, ${amount} kaydını sil`,
+    done: 'Bitti',
   },
 
   settings: {
@@ -90,10 +112,20 @@ export const tr: Strings = {
     unitsNote: 'Miktarların nasıl gösterileceğini değiştirir. Her şey ml olarak saklanır.',
     presetSizes: 'Hazır boyutlar (ml)',
     cupA11y: (index: number) => `${index}. bardak boyutu, mililitre`,
+    presetSizesOz: 'Hazır boyutlar (oz)',
+    cupA11yOz: (index: number) => `${index}. bardak boyutu, ons`,
     defaultCup: 'Varsayılan bardak',
     defaultCupA11y: (amount: string) => `Varsayılan bardak ${amount}`,
     cupNote: 'Bir hatırlatmadaki hızlı kayıt düğmesine dokunduğunda kaydedilir.',
+    bottleLabel: (units: string) => `Şişem (${units})`,
+    bottleA11y: (unitName: string) => `${unitName} cinsinden şişe boyutun`,
+    bottleNote: 'Bugün ekranında yarım ya da tam şişe kaydet. Bardak kullanmak için boş bırak.',
     reminders: 'Hatırlatıcılar',
+    health: 'Sağlık',
+    healthNote: 'Kaydettiğin suyu Sağlık’a yazar. Sip sağlık verilerini asla okumaz.',
+    healthDenied: 'Sağlık uygulamasında Sip’e izin ver: Paylaşma → Uygulamalar → Sip.',
+    quietMode: 'Sessiz mod',
+    quietNote: (time: string) => `Tek kontrol saati ${time}, o da yalnızca hedefinin yarısının altındaysan.`,
     enableInIosSettings: 'Bildirimleri iOS Ayarlar’dan aç',
     version: (version: string) => `Sürüm ${version}`,
     privacyNote: 'İçtiklerin ve ayarların bu cihazda kalır. Yalnızca anonim kullanım sayıları gönderilir.',

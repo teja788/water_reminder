@@ -1,0 +1,21 @@
+{
+  "widget": { "promo": "Ajoute un verre depuis l’écran d’accueil, sans ouvrir l’app.", "link": ["widget"] },
+  "reminder": { "promo": "Des rappels doux au fil de la journée, qui s’arrêtent dès que ton objectif est atteint.", "link": ["alarme"] },
+  "habit": { "promo": "Une série qui pardonne un jour manqué par semaine, et l’historique de chaque jour.", "link": ["habitude", "série"] },
+  "watch": { "caption": "Ajoute un verre depuis ton poignet", "promo": "Sip sur Apple Watch : vois l’eau du jour et ajoute un verre d’un seul geste.", "link": [] },
+  "goal": { "caption": "Un objectif selon ton poids", "promo": "Un objectif quotidien suggéré selon ton poids et ton activité, ou fixe le tien.", "link": ["objectif"] },
+  "private": { "caption": "Sans compte. Tout reste sur ton téléphone", "promo": "Pas de compte, pas d’inscription. Ton historique reste sur ton appareil.", "link": [] },
+  "litres": { "caption": "Compte en litres et en ml", "promo": "Objectif et verres en ml, et tu peux saisir ton objectif en litres si tu préfères.", "link": ["litre"] },
+  "bottle": { "caption": "Ta journée remplit une bouteille", "promo": "Une bouteille d’eau qui se remplit à chaque verre ajouté.", "link": ["bouteille"] },
+  "glass": { "caption": "Un toucher par verre", "promo": "Trois tailles de verre et une quantité libre. Un toucher par verre.", "link": ["verre"] },
+  "daily": { "caption": "Bois assez, chaque jour", "promo": "Une routine d’eau quotidienne, simple à tenir.", "link": [] },
+  "hydration": { "caption": "Bien t’hydrater, sans bruit", "promo": "Pour t’hydrater sans harcèlement : les rappels s’arrêtent une fois ton objectif atteint.", "link": ["hydrater"] },
+  "thirst": { "caption": "Un rappel avant d’avoir soif", "promo": "Des rappels répartis sur tes heures d’éveil, juste avant la soif.", "link": ["soif"] },
+  "morning": { "caption": "Commence ta journée avec de l’eau", "promo": "Les rappels commencent à ton réveil et s’arrêtent avant ton coucher.", "link": [] },
+  "selfcare": { "caption": "Un petit geste pour toi, chaque jour", "promo": "Un verre d’eau, un petit geste quotidien pour prendre soin de toi.", "link": ["santé"] },
+  "notifications": { "caption": "Des alertes douces, jamais de spam", "promo": "Des notifications douces qui s’arrêtent dès que ton objectif est atteint.", "link": [] },
+  "snooze": { "caption": "« Pas maintenant » : pause d’une heure", "promo": "Pas le temps ? Touche « Pas maintenant » et les rappels attendent une heure.", "link": [] },
+  "history": { "caption": "Ta semaine en un coup d’œil", "promo": "Un graphique sur 7 jours et chaque jour que tu as enregistré.", "link": [] },
+  "ipad": { "caption": "Conçu aussi pour iPad", "promo": "Sip sur iPad : la même bouteille, pensée pour le grand écran.", "link": [] },
+  "simple": { "caption": "Simple. Un écran, une bouteille", "promo": "Un écran, une bouteille, un toucher par verre.", "link": [] }
+}

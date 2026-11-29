@@ -1,0 +1,14 @@
+{
+  "litres": {
+    "caption": "Sleduj v litrech a ml",
+    "promo": "Cíl a sklenice v ml, cíl můžeš zadat i v litrech.",
+    "link": []
+  },
+  "counter": {
+    "caption": "Počítadlo vody, které prostě funguje",
+    "promo": "Počítadlo vody, které prostě funguje.",
+    "link": [
+      "deník"
+    ]
+  }
+}

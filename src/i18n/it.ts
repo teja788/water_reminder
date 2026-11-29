@@ -15,12 +15,20 @@ export const it: Strings = {
     widgetTipTitle: 'Registra dalla schermata Home',
     widgetTipBody: 'Tieni premuto sulla schermata Home, tocca Modifica o +, poi aggiungi il widget di Sip.',
     widgetTipDismiss: 'Ho capito',
+    todayList: 'Bevute di oggi',
+    quietTitle: 'Ormai è un’abitudine',
+    quietBody: (time: string) =>
+      `Raggiungi il tuo obiettivo quasi ogni giorno. Sip può passare alla modalità tranquilla: un solo controllo alle ${time}, solo se sei sotto metà obiettivo.`,
+    quietYes: 'Modalità tranquilla',
+    quietNo: 'Tieni i promemoria',
+    bottles: (done: string, total: string) => `${done} su ${total} bottiglie`,
   },
 
   bottle: {
     goalReached: 'Obiettivo raggiunto! 🎉',
     ofGoal: (goal: string) => `su ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} su ${goal}`,
+    paceA11y: (percent: string) => `Con un ritmo costante, ora saresti intorno al ${percent}`,
   },
 
   log: {
@@ -55,6 +63,12 @@ export const it: Strings = {
       `${date}${isToday ? ', oggi' : ''}: ${amount}${met ? ', obiettivo raggiunto' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', obiettivo raggiunto' : ''}`,
+    weekCount: (met: number) => `Obiettivo raggiunto in ${met} degli ultimi 7 giorni`,
+    restKept: 'Un giorno saltato a settimana non interrompe la tua serie',
+    section30: 'ULTIMI 30 GIORNI',
+    restLegend: 'Giorno cerchiato = giorno di riposo, serie salva',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, giorno di riposo, serie salva`,
+    openDayHint: 'Mostra le bevute di questo giorno',
   },
 
   onboarding: {
@@ -71,6 +85,14 @@ export const it: Strings = {
     start: 'Inizia',
     permissionNote:
       'Ti chiederemo il permesso per le notifiche, così i promemoria potranno raggiungerti.',
+  },
+
+  day: {
+    empty: 'Niente registrato in questo giorno.',
+    add: 'Aggiungi una bevuta',
+    addA11y: (amount: string) => `Aggiungi ${amount} a questo giorno`,
+    deleteA11y: (amount: string, time: string) => `Elimina ${amount} delle ${time}`,
+    done: 'Fine',
   },
 
   settings: {
@@ -91,10 +113,20 @@ export const it: Strings = {
     unitsNote: 'Cambia solo come vengono mostrate le quantità. Tutto è salvato in ml.',
     presetSizes: 'Misure predefinite (ml)',
     cupA11y: (index: number) => `Misura del bicchiere ${index} in millilitri`,
+    presetSizesOz: 'Misure predefinite (oz)',
+    cupA11yOz: (index: number) => `Misura del bicchiere ${index} in once`,
     defaultCup: 'Bicchiere predefinito',
     defaultCupA11y: (amount: string) => `Bicchiere predefinito ${amount}`,
     cupNote: 'Viene aggiunto quando tocchi il pulsante rapido in un promemoria.',
+    bottleLabel: (units: string) => `La mia bottiglia (${units})`,
+    bottleA11y: (unitName: string) => `Misura della tua bottiglia in ${unitName}`,
+    bottleNote: 'Aggiungi mezza bottiglia o una intera in Oggi. Lascia vuoto per usare i bicchieri.',
     reminders: 'Promemoria',
+    health: 'Salute',
+    healthNote: 'Salva in Salute l’acqua che registri. Sip non legge mai i tuoi dati di salute.',
+    healthDenied: 'Consenti Sip nell’app Salute: Condivisione → App → Sip.',
+    quietMode: 'Modalità tranquilla',
+    quietNote: (time: string) => `Un solo controllo alle ${time}, solo se sei sotto metà obiettivo.`,
     enableInIosSettings: 'Attiva le notifiche nelle Impostazioni di iOS',
     version: (version: string) => `Versione ${version}`,
     privacyNote: 'Le tue bevute e impostazioni restano su questo dispositivo. Vengono inviati solo conteggi d’uso anonimi.',

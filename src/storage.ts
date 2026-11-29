@@ -6,6 +6,7 @@ const SETTINGS_KEY = 'wr:settings';
 const ENTRIES_KEY = 'wr:entries';
 const REVIEW_KEY = 'wr:review';
 const WIDGET_TIP_KEY = 'wr:widgetTipDone';
+const QUIET_OFFER_KEY = 'wr:quietOfferDone';
 
 export async function loadSettings(): Promise<Settings | null> {
   try {
@@ -85,4 +86,17 @@ export async function loadWidgetTipDone(): Promise<boolean> {
 
 export function saveWidgetTipDone(): void {
   AsyncStorage.setItem(WIDGET_TIP_KEY, '1').catch(() => {});
+}
+
+/** True once the quiet-mode offer was answered (either way). Read failure = true. */
+export async function loadQuietOfferDone(): Promise<boolean> {
+  try {
+    return (await AsyncStorage.getItem(QUIET_OFFER_KEY)) !== null;
+  } catch {
+    return true;
+  }
+}
+
+export function saveQuietOfferDone(): void {
+  AsyncStorage.setItem(QUIET_OFFER_KEY, '1').catch(() => {});
 }

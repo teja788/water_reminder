@@ -6,10 +6,17 @@ const ACTIVITY_BONUS_ML: Record<ActivityLevel, number> = {
   active: 700,
 };
 
-/** ~32 ml per kg body weight + activity bonus, clamped to a sane range. */
+/** Share of daily water that comes from drinks; the rest comes from food (US IOM, 2004: ~80/20). */
+const DRINK_SHARE = 0.8;
+
+/**
+ * Suggested amount to DRINK a day: ~32 ml per kg + activity bonus is total water, food
+ * included, so only the drinks' share of it, clamped to a sane range. (It used to ask for the
+ * whole total: 2,600 ml for 70 kg, and users met it on ~1 day in 4.)
+ */
 export function calcGoalMl(weightKg: number, activity: ActivityLevel): number {
-  const raw = weightKg * 32 + ACTIVITY_BONUS_ML[activity];
-  const clamped = Math.min(4000, Math.max(1500, raw));
+  const raw = (weightKg * 32 + ACTIVITY_BONUS_ML[activity]) * DRINK_SHARE;
+  const clamped = Math.min(3500, Math.max(1500, raw));
   return Math.round(clamped / 50) * 50;
 }
 
@@ -32,8 +39,20 @@ export function weightToKg(value: number, units: Units): number {
   return units === 'oz' ? Math.round(value * KG_PER_LB * 10) / 10 : value;
 }
 
+const ML_PER_OZ = 29.5735;
+
 export function mlToOz(ml: number): number {
-  return ml / 29.5735;
+  return ml / ML_PER_OZ;
+}
+
+/** A typed amount in the units on screen, as whole ml (storage is ml). */
+export function amountToMl(value: number, units: Units): number {
+  return Math.round(units === 'oz' ? value * ML_PER_OZ : value);
+}
+
+/** Stored ml as the whole number shown in a field of the given units. */
+export function mlToAmount(ml: number, units: Units): number {
+  return units === 'oz' ? Math.round(mlToOz(ml)) : ml;
 }
 
 export function formatAmount(ml: number, units: Units): string {
@@ -109,14 +128,19 @@ export const GRACE_EVERY_DAYS = 7;
  * Days meeting the goal, counting back from today. Today not yet meeting the
  * goal does not break the streak (the day is still in progress). One missed
  * day per GRACE_EVERY_DAYS is forgiven when the day before it was met; it does
- * not add to the count. Two misses in a row always end the streak.
+ * not add to the count but is listed in `forgiven` (day keys), so History can
+ * show it. Two misses in a row always end the streak.
  */
-export function currentStreak(entries: DrinkEntry[], goalMl: number, now: Date): number {
+export function streakDetails(
+  entries: DrinkEntry[],
+  goalMl: number,
+  now: Date
+): { days: number; forgiven: string[] } {
   // 0/negative goals would make the loop below walk back forever
   // (0 >= 0 every day). Written negated so null/NaN from a corrupt persisted
   // settings blob also bail out to 0 instead of hanging the render.
   if (!(goalMl > 0)) {
-    return 0;
+    return { days: 0, forgiven: [] };
   }
   const totals = new Map<string, number>();
   for (const e of entries) {
@@ -128,22 +152,30 @@ export function currentStreak(entries: DrinkEntry[], goalMl: number, now: Date):
   if (!met(cursor)) {
     cursor.setDate(cursor.getDate() - 1);
   }
-  let streak = 0;
+  let days = 0;
+  const forgiven: string[] = [];
   // Days walked since the last forgiven miss; starts "long ago" so the first
   // miss can be forgiven.
   let sinceGrace = GRACE_EVERY_DAYS;
   for (;;) {
     if (met(cursor)) {
-      streak++;
+      days++;
       sinceGrace++;
     } else {
       const before = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
       if (sinceGrace < GRACE_EVERY_DAYS - 1 || !met(before)) {
         break;
       }
+      forgiven.push(dayKey(cursor.getTime()));
       sinceGrace = 0;
     }
     cursor.setDate(cursor.getDate() - 1);
   }
-  return streak;
+  // A miss forgiven with nothing met after it (today in progress) only counts
+  // once there is a streak to keep.
+  return { days, forgiven: days > 0 ? forgiven : [] };
+}
+
+export function currentStreak(entries: DrinkEntry[], goalMl: number, now: Date): number {
+  return streakDetails(entries, goalMl, now).days;
 }

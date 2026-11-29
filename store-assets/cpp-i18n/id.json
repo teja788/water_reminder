@@ -1,0 +1,19 @@
+{
+  "summer": {
+    "caption": "Hari panas? Teguk sedikit, sering",
+    "promo": "Hari panas? Jangan tunggu haus. Minum seteguk demi seteguk sepanjang hari jadi mudah dengan Sip.",
+    "link": [
+      "haus"
+    ]
+  },
+  "study": {
+    "caption": "Jeda minum saat belajar",
+    "promo": "Jeda minum air yang tersebar di sela sesi belajar yang panjang.",
+    "link": []
+  },
+  "fasting": {
+    "caption": "Minum dari berbuka hingga sahur",
+    "promo": "Pengingat minum air di antara waktu berbuka dan sahur.",
+    "link": []
+  }
+}

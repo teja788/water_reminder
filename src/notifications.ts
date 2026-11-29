@@ -1,3 +1,4 @@
+import { rememberSchedule } from './selfLed';
 import * as Notifications from 'expo-notifications';
 import { DrinkEntry, Settings, Units } from './types';
 import { formatAmount } from './logic/hydration';
@@ -108,6 +109,7 @@ async function doReschedule(
     computeTodayReminderTimes(now, settings, entries, snoozedUntil),
     computeTomorrowReminderTimes(now, settings, entries),
   ];
+  void rememberSchedule(batches.flat().map((d) => d.getTime()), now.getTime());
   const times = batches.flatMap((batch) =>
     batch.map((date, i) => ({ date, i, soft: i >= BACKOFF_AFTER }))
   );

@@ -7,6 +7,8 @@ import {
   computeTodayReminderTimes,
   computeTomorrowReminderTimes,
   learnedCutoffMinutes,
+  quietModeEarned,
+  wasPrompted,
 } from '../reminders';
 
 const SETTINGS: Settings = {
@@ -104,4 +106,32 @@ test('three cups left still get three reminders', () => {
   const logged = drink(at(14, 9), SETTINGS.goalMl - 3 * 250);
   const times = computeTodayReminderTimes(at(14, 14), SETTINGS, [logged]);
   assert.deepEqual(times.map(hhmm), ['14:45', '17:00', '21:30']);
+});
+
+test('quiet mode: one 4 PM check, only while under half the goal', () => {
+  const quiet = { ...SETTINGS, quietMode: true };
+  assert.deepEqual(computeTodayReminderTimes(at(14, 9), quiet, []).map(hhmm), ['16:00']);
+  assert.deepEqual(computeTodayReminderTimes(at(14, 9), quiet, [drink(at(14, 8), 1250)]).map(hhmm), []);
+  assert.deepEqual(computeTodayReminderTimes(at(14, 17), quiet, []).map(hhmm), []);
+  assert.deepEqual(computeTomorrowReminderTimes(at(14, 9), quiet, []).map(hhmm), ['16:00']);
+});
+
+test('quiet mode is offered after 10 goal days of the last 14', () => {
+  const days = (n: number) => Array.from({ length: n }, (_, i) => drink(at(13 - i, 12), 2500));
+  assert.equal(quietModeEarned(days(10), 2500, at(14, 9)), true);
+  assert.equal(quietModeEarned(days(9), 2500, at(14, 9)), false);
+});
+
+test('quiet mode is also offered after 10 self-started days of the last 14', () => {
+  const key = (d: number) => `2026-10-${String(d).padStart(2, '0')}`;
+  const self = Array.from({ length: 10 }, (_, i) => key(13 - i));
+  assert.equal(quietModeEarned([], 2500, at(14, 9), self), true);
+  assert.equal(quietModeEarned([], 2500, at(14, 9), self.slice(1)), false);
+});
+
+test('a drink is prompted only when a reminder was due in the hour before it', () => {
+  const due = at(14, 10).getTime();
+  assert.equal(wasPrompted([due], at(14, 10, 30).getTime()), true);
+  assert.equal(wasPrompted([due], at(14, 11, 5).getTime()), false);
+  assert.equal(wasPrompted([due], at(14, 9, 50).getTime()), false);
 });

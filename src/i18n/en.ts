@@ -23,12 +23,20 @@ export const en = {
     widgetTipBody:
       'Touch and hold your Home Screen, tap Edit or +, then add the Sip widget.',
     widgetTipDismiss: 'Got it',
+    todayList: "Today's drinks",
+    quietTitle: "You've built the habit",
+    quietBody: (time: string) =>
+      `You reach your goal on most days. Sip can go quiet: one check at ${time}, only if you're under half your goal.`,
+    quietYes: 'Go quiet',
+    quietNo: 'Keep reminders',
+    bottles: (done: string, total: string) => `${done} of ${total} bottles`,
   },
 
   bottle: {
     goalReached: 'Goal reached! 🎉',
     ofGoal: (goal: string) => `of ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} of ${goal}`,
+    paceA11y: (percent: string) => `At a steady pace you'd be near ${percent} by now`,
   },
 
   log: {
@@ -63,6 +71,12 @@ export const en = {
       `${date}${isToday ? ', today' : ''}: ${amount}${met ? ', goal met' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', goal met' : ''}`,
+    weekCount: (met: number) => `${met} of the last 7 days at goal`,
+    restKept: 'One missed day a week keeps your streak going',
+    section30: 'LAST 30 DAYS',
+    restLegend: 'Ringed day = rest day, streak kept',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, rest day, streak kept`,
+    openDayHint: 'Shows the drinks of this day',
   },
 
   onboarding: {
@@ -79,6 +93,15 @@ export const en = {
     start: 'Start',
     permissionNote:
       "We'll ask for notification permission so reminders can reach you.",
+  },
+
+  /** The sheet that opens on a day in History (or "Today's drinks" on Home). */
+  day: {
+    empty: 'Nothing logged this day.',
+    add: 'Add a drink',
+    addA11y: (amount: string) => `Add ${amount} to this day`,
+    deleteA11y: (amount: string, time: string) => `Delete ${amount} at ${time}`,
+    done: 'Done',
   },
 
   settings: {
@@ -99,10 +122,20 @@ export const en = {
     unitsNote: 'Changes how amounts are shown. Everything is stored in ml.',
     presetSizes: 'Preset sizes (ml)',
     cupA11y: (index: number) => `Cup ${index} size in millilitres`,
+    presetSizesOz: 'Preset sizes (oz)',
+    cupA11yOz: (index: number) => `Cup ${index} size in ounces`,
     defaultCup: 'Default cup',
     defaultCupA11y: (amount: string) => `Default cup ${amount}`,
     cupNote: 'Logged when you tap the quick-log button on a reminder.',
+    bottleLabel: (units: string) => `My bottle (${units})`,
+    bottleA11y: (unitName: string) => `Your bottle size in ${unitName}`,
+    bottleNote: 'Log half or full bottles on Today. Leave empty to use cups.',
     reminders: 'Reminders',
+    health: 'Apple Health',
+    healthNote: 'Saves the water you log to Apple Health. Sip never reads your health data.',
+    healthDenied: 'Allow Sip in the Health app: Sharing → Apps → Sip.',
+    quietMode: 'Quiet mode',
+    quietNote: (time: string) => `One check at ${time}, only if you're under half your goal.`,
     enableInIosSettings: 'Enable notifications in iOS Settings',
     version: (version: string) => `Version ${version}`,
     privacyNote: 'Your drinks and settings stay on this device. Only anonymous usage counts are sent.',

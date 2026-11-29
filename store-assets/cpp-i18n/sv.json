@@ -1,0 +1,16 @@
+{
+  "quiet": {
+    "caption": "Påminnelser som slutar vid målet",
+    "promo": "Påminnelserna håller sig undan när du är upptagen och slutar när du har nått ditt mål.",
+    "link": [
+      "mål"
+    ]
+  },
+  "litres": {
+    "caption": "Räkna i liter och ml",
+    "promo": "Mål och glas i ml, och skriv gärna in ditt mål i liter.",
+    "link": [
+      "liter"
+    ]
+  }
+}

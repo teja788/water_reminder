@@ -16,12 +16,20 @@ export const pl: Strings = {
     widgetTipTitle: 'Zapisuj z ekranu początkowego',
     widgetTipBody: 'Przytrzymaj ekran początkowy, stuknij Edycja lub +, a potem dodaj widżet Sip.',
     widgetTipDismiss: 'Rozumiem',
+    todayList: 'Dzisiejsze napoje',
+    quietTitle: 'Nawyk już jest',
+    quietBody: (time: string) =>
+      `W większość dni osiągasz swój cel. Sip może przejść w tryb ciszy: jedno sprawdzenie o ${time}, tylko jeśli masz mniej niż połowę celu.`,
+    quietYes: 'Włącz tryb ciszy',
+    quietNo: 'Zostaw przypomnienia',
+    bottles: (done: string, total: string) => `Butelki: ${done} / ${total}`,
   },
 
   bottle: {
     goalReached: 'Cel osiągnięty! 🎉',
     ofGoal: (goal: string) => `z ${goal}`,
     progressA11y: (total: string, goal: string) => `${total} z ${goal}`,
+    paceA11y: (percent: string) => `Przy równym tempie o tej porze byłoby to około ${percent}`,
   },
 
   log: {
@@ -58,6 +66,12 @@ export const pl: Strings = {
       `${date}${isToday ? ', dziś' : ''}: ${amount}${met ? ', cel osiągnięty' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}: ${amount}${met ? ', cel osiągnięty' : ''}`,
+    weekCount: (met: number) => `Cel osiągnięty w ${met} z ostatnich 7 dni`,
+    restKept: 'Jeden pominięty dzień w tygodniu nie przerwie Twojej serii',
+    section30: 'OSTATNIE 30 DNI',
+    restLegend: 'Dzień w kółku = dzień przerwy, seria trwa',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, dzień przerwy, seria trwa`,
+    openDayHint: 'Pokazuje napoje z tego dnia',
   },
 
   onboarding: {
@@ -74,6 +88,14 @@ export const pl: Strings = {
     start: 'Start',
     permissionNote:
       'Poprosimy o zgodę na powiadomienia, żeby przypomnienia mogły do ciebie docierać.',
+  },
+
+  day: {
+    empty: 'Tego dnia nic nie zapisano.',
+    add: 'Dodaj napój',
+    addA11y: (amount: string) => `Dodaj ${amount} do tego dnia`,
+    deleteA11y: (amount: string, time: string) => `Usuń ${amount} (godz. ${time})`,
+    done: 'Gotowe',
   },
 
   settings: {
@@ -94,10 +116,20 @@ export const pl: Strings = {
     unitsNote: 'Zmienia sposób wyświetlania ilości. Wszystko jest zapisywane w ml.',
     presetSizes: 'Gotowe rozmiary (ml)',
     cupA11y: (index: number) => `Rozmiar szklanki ${index} w mililitrach`,
+    presetSizesOz: 'Gotowe rozmiary (oz)',
+    cupA11yOz: (index: number) => `Rozmiar szklanki ${index} w uncjach`,
     defaultCup: 'Domyślna szklanka',
     defaultCupA11y: (amount: string) => `Domyślna szklanka ${amount}`,
     cupNote: 'Zapisywana, gdy stukniesz przycisk szybkiego zapisu w przypomnieniu.',
+    bottleLabel: (units: string) => `Moja butelka (${units})`,
+    bottleA11y: (unitName: string) => `Rozmiar twojej butelki w ${unitName}`,
+    bottleNote: 'Zapisuj pół lub całą butelkę na ekranie Dziś. Zostaw puste, by używać szklanek.',
     reminders: 'Przypomnienia',
+    health: 'Zdrowie',
+    healthNote: 'Zapisuje wypitą wodę w aplikacji Zdrowie. Sip nigdy nie odczytuje Twoich danych zdrowotnych.',
+    healthDenied: 'Zezwól Sip w aplikacji Zdrowie: Udostępnianie → Aplikacje → Sip.',
+    quietMode: 'Tryb ciszy',
+    quietNote: (time: string) => `Jedno sprawdzenie o ${time}, tylko jeśli masz mniej niż połowę celu.`,
     enableInIosSettings: 'Włącz powiadomienia w Ustawieniach iOS',
     version: (version: string) => `Wersja ${version}`,
     privacyNote: 'Twoje napoje i ustawienia zostają na tym urządzeniu. Wysyłane są tylko anonimowe statystyki użycia.',

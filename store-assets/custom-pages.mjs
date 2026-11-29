@@ -1,9 +1,11 @@
 /**
  * Custom product pages: the same captioned screenshots as the default page,
- * reordered to lead with what a search is looking for, plus the en-US keywords
- * that route that search to the page.
+ * reordered to lead with what a search is looking for, the lead shot recaptioned
+ * for the page, a page promo text, and the keywords that route that search to
+ * the page. Pages, locales and English text: cpp-pages.json; translations and
+ * per-locale keyword links: cpp-i18n/<locale>.json (plan: docs/cpp-plan.md).
  *
- *   node store-assets/custom-pages.mjs build              # screenshots/ -> custom-pages/<page>/
+ *   node store-assets/custom-pages.mjs build [--page=a,b] # screenshots/ -> custom-pages/<page>/
  *   node store-assets/custom-pages.mjs push [--dry-run]   # create/update the pages in ASC
  *
  * Run capture-screenshots.mjs first. push creates drafts only: a page goes
@@ -13,7 +15,8 @@
  * listing doesn't have yet are skipped: push the listing, then rerun push.
  */
 
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,18 +25,29 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const { createClient, scanShots } = await import(path.join(os.homedir(), '.claude/skills/ship-ios-app/release.mjs'));
 
 const APP = '6801325939';
-const PAGES = {
-  widget: { name: 'Widget', order: ['02-widget', '01-home', '03-reminder', '04-history', '05-settings'], keywords: ['widget'] },
-  reminder: { name: 'Reminder', order: ['03-reminder', '01-home', '02-widget', '04-history', '05-settings'], keywords: ['alarm', 'remind'] },
-  habit: { name: 'Habit', order: ['04-history', '01-home', '02-widget', '03-reminder', '05-settings'], keywords: ['habit', 'streak'] },
+const only = process.argv.find((a) => a.startsWith('--page='))?.slice(7).split(',');
+const PAGES = Object.fromEntries(JSON.parse(readFileSync(path.join(HERE, 'cpp-pages.json'), 'utf8')).pages
+  .filter((p) => p.ready && (!only || only.includes(p.key))).map((p) => [p.key, p]));
+const i18n = (locale) => {
+  const f = path.join(HERE, 'cpp-i18n', `${locale}.json`);
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
 };
+/** Caption, promo and keyword links of one page in one locale (en-US = the English in cpp-pages.json). */
+function text(page, locale) {
+  if (locale === 'en-US') return { caption: page.caption, promo: page.promo, link: page.keywords };
+  const t = i18n(locale)[page.key] ?? {};
+  return { caption: page.caption ? t.caption : null, promo: t.promo, link: t.link ?? [] };
+}
+const COMPOSE = path.join(os.homedir(), '.claude/skills/ship-ios-app/compose-screenshots.mjs');
 const SRC = path.join(HERE, 'screenshots');
 const OUT = path.join(HERE, 'custom-pages');
 
 function build() {
-  rmSync(OUT, { recursive: true, force: true });
+  const style = JSON.parse(readFileSync(path.join(HERE, 'captions.json'), 'utf8')).style;
   for (const [key, page] of Object.entries(PAGES)) {
-    for (const locale of readdirSync(SRC).filter((n) => !n.startsWith('.'))) {
+    rmSync(path.join(OUT, key), { recursive: true, force: true });
+    const locales = page.locales.filter((l) => existsSync(path.join(SRC, l)));
+    for (const locale of locales) {
       for (const device of readdirSync(path.join(SRC, locale)).filter((n) => !n.startsWith('.'))) {
         const dir = path.join(OUT, key, locale, device);
         mkdirSync(dir, { recursive: true });
@@ -41,9 +55,28 @@ function build() {
           copyFileSync(path.join(SRC, locale, device, `${shot}.png`), path.join(dir, `${String(i + 1).padStart(2, '0')}-${shot.slice(3)}.png`)));
       }
     }
+    // The page's own caption on the lead shot: compose just that shot, then put it first.
+    const lead = page.order[0];
+    const captions = Object.fromEntries(locales.map((l) => [l, text(page, l).caption]).filter(([, c]) => c).map(([l, c]) => [l, { [lead]: c }]));
+    if (Object.keys(captions).length) {
+      const tmp = path.join(os.tmpdir(), `sip-cpp-${key}`);
+      rmSync(tmp, { recursive: true, force: true });
+      mkdirSync(tmp, { recursive: true });
+      writeFileSync(path.join(tmp, 'captions.json'), JSON.stringify({ style, captions }));
+      // Missing captions for the other shots are expected here: ignore the exit code, check the files.
+      spawnSync('node', [COMPOSE, '--frames', path.join(HERE, 'screenshot-frames'), '--captions', path.join(tmp, 'captions.json'),
+        '--out', path.join(tmp, 'out')], { stdio: 'ignore' });
+      for (const locale of Object.keys(captions)) {
+        for (const device of readdirSync(path.join(OUT, key, locale))) {
+          const src = path.join(tmp, 'out', locale, device, `${lead}.png`);
+          if (!existsSync(src)) throw new Error(`${key}/${locale}/${device}: lead shot not composed`);
+          copyFileSync(src, path.join(OUT, key, locale, device, `01-${lead.slice(3)}.png`));
+        }
+      }
+    }
     const { sets, errors } = scanShots(path.join(OUT, key));
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log(`${key}: ${sets.length} sets`);
+    console.log(`${key}: ${sets.length} sets, ${Object.keys(captions).length} recaptioned locales`);
   }
 }
 
@@ -129,13 +162,20 @@ async function push(dryRun) {
         await client.write('PATCH', `/v1/appScreenshotSets/${set.id}/relationships/appScreenshots`, { data: ids.map((id) => ({ type: 'appScreenshots', id })) });
         console.log(`  ${locale}/${s.device}: ${s.files.length} uploaded`);
       }
-      if (locale === 'en-US') {
+      const { promo, link } = text(page, locale);
+      if (promo && !loc.id.startsWith('DRYRUN')) {
+        await client.write('PATCH', `/v1/appCustomProductPageLocalizations/${loc.id}`,
+          { data: { type: 'appCustomProductPageLocalizations', id: loc.id, attributes: { promotionalText: promo } } });
+      }
+      // Linked words must be in this locale's LIVE keyword field: until the version carrying them
+      // is live, this fails and is reported, not fatal (rerun push after release).
+      if (link.length) {
         try {
           await client.write('POST', `/v1/appCustomProductPageLocalizations/${loc.id}/relationships/searchKeywords`,
-            { data: page.keywords.map((id) => ({ type: 'appKeywords', id })) });
-          console.log(`  en-US keywords: ${page.keywords.join(', ')}`);
+            { data: link.map((id) => ({ type: 'appKeywords', id })) });
+          console.log(`  ${locale} keywords: ${link.join(', ')}`);
         } catch (e) {
-          console.log(`  !! en-US keywords ${page.keywords.join(', ')} not assigned: ${e.message.slice(0, 300)}`);
+          console.log(`  !! ${locale} keywords ${link.join(', ')} not assigned: ${e.message.slice(0, 200)}`);
           process.exitCode = 1;
         }
       }

@@ -16,12 +16,20 @@ export const zh: Strings = {
     widgetTipTitle: '從主畫面記錄',
     widgetTipBody: '按住主畫面，點一下「編輯」或「+」，然後加入 Sip 小工具。',
     widgetTipDismiss: '知道了',
+    todayList: '今天的紀錄',
+    quietTitle: '你已經養成習慣了',
+    quietBody: (time: string) =>
+      `你大多數日子都能達成目標。Sip 可以改為安靜模式：只在 ${time} 確認一次，喝不到目標的一半時才提醒你。`,
+    quietYes: '開啟安靜模式',
+    quietNo: '保留提醒',
+    bottles: (done: string, total: string) => `${done} / ${total} 瓶`,
   },
 
   bottle: {
     goalReached: '達成目標！🎉',
     ofGoal: (goal: string) => `/ ${goal}`,
     progressA11y: (total: string, goal: string) => `已喝 ${total}，每日目標 ${goal}`,
+    paceA11y: (percent: string) => `照穩定的步調，現在大約會到 ${percent}`,
   },
 
   log: {
@@ -54,6 +62,12 @@ export const zh: Strings = {
       `${date}${isToday ? '，今天' : ''}：${amount}${met ? '，已達標' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}：${amount}${met ? '，已達標' : ''}`,
+    weekCount: (met: number) => `最近 7 天有 ${met} 天達標`,
+    restKept: '每週錯過一天，連續天數也不會中斷',
+    section30: '最近 30 天',
+    restLegend: '畫圈的日子＝休息日，連續天數不中斷',
+    restDayA11y: (date: string, amount: string) => `${date}：${amount}，休息日，連續天數不中斷`,
+    openDayHint: '顯示這天的紀錄',
   },
 
   onboarding: {
@@ -69,6 +83,14 @@ export const zh: Strings = {
     unitsLabel: '單位',
     start: '開始',
     permissionNote: '我們會請你允許通知，這樣提醒才能送達。',
+  },
+
+  day: {
+    empty: '這天沒有任何紀錄。',
+    add: '新增一筆',
+    addA11y: (amount: string) => `在這天新增 ${amount}`,
+    deleteA11y: (amount: string, time: string) => `刪除 ${time} 的 ${amount}`,
+    done: '完成',
   },
 
   settings: {
@@ -89,10 +111,20 @@ export const zh: Strings = {
     unitsNote: '只會改變份量的顯示方式，所有資料都以 ml 儲存。',
     presetSizes: '預設容量（ml）',
     cupA11y: (index: number) => `第 ${index} 杯的份量（毫升）`,
+    presetSizesOz: '預設容量（oz）',
+    cupA11yOz: (index: number) => `第 ${index} 杯的份量（盎司）`,
     defaultCup: '預設容量',
     defaultCupA11y: (amount: string) => `預設容量 ${amount}`,
     cupNote: '在提醒通知上點「快速記錄」時，會記錄這個份量。',
+    bottleLabel: (units: string) => `我的水瓶（${units}）`,
+    bottleA11y: (unitName: string) => `水瓶容量（${unitName}）`,
+    bottleNote: '可在「今天」頁記錄半瓶或一整瓶。留空則使用杯子份量。',
     reminders: '提醒',
+    health: '健康',
+    healthNote: '將你記錄的飲水量儲存到「健康」。Sip 絕不會讀取你的健康資料。',
+    healthDenied: '請在「健康」App 中允許 Sip：「分享」→「App」→「Sip」。',
+    quietMode: '安靜模式',
+    quietNote: (time: string) => `只在 ${time} 確認一次，喝不到目標的一半時才提醒你。`,
     enableInIosSettings: '請到 iOS 設定開啟通知',
     version: (version: string) => `版本 ${version}`,
     privacyNote: '你的飲水紀錄和設定只存在這台裝置。只會傳送匿名的使用次數。',

@@ -5,7 +5,7 @@
  *   EXPO_PUBLIC_COUNTS_URL  the counts Worker's POST address; unset = nothing is counted or sent
  *
  * Keys (one per fact, never anything about the person): drink, drink.reminder,
- * drink.widget, goal, undo, snooze, onboard, secs.
+ * drink.widget, drink.watch, drink.past, quiet, health, goal, undo, snooze, onboard, secs.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Application from 'expo-application';

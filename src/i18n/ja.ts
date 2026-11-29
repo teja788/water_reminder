@@ -15,12 +15,20 @@ export const ja: Strings = {
     widgetTipTitle: 'ホーム画面から記録',
     widgetTipBody: 'ホーム画面を長押しして「編集」または「+」をタップし、Sipのウィジェットを追加してください。',
     widgetTipDismiss: 'OK',
+    todayList: '今日の記録',
+    quietTitle: '習慣が身につきました',
+    quietBody: (time: string) =>
+      `ほとんどの日に目標を達成しています。Sipを静かにできます：${time}に1回だけ確認し、目標の半分に届いていないときだけお知らせします。`,
+    quietYes: '静かにする',
+    quietNo: 'リマインダーを続ける',
+    bottles: (done: string, total: string) => `ボトル ${done} / ${total}本`,
   },
 
   bottle: {
     goalReached: '目標達成！🎉',
     ofGoal: (goal: string) => `/ ${goal}`,
     progressA11y: (total: string, goal: string) => `目標${goal}のうち${total}`,
+    paceA11y: (percent: string) => `一定のペースで飲んでいれば、今ごろ約${percent}です`,
   },
 
   log: {
@@ -53,6 +61,12 @@ export const ja: Strings = {
       `${date}${isToday ? '、今日' : ''}：${amount}${met ? '、目標達成' : ''}`,
     rowA11y: (date: string, amount: string, met: boolean) =>
       `${date}：${amount}${met ? '、目標達成' : ''}`,
+    weekCount: (met: number) => `過去7日間のうち${met}日で目標達成`,
+    restKept: '週に1日なら、飲み忘れても連続記録は続きます',
+    section30: '過去30日間',
+    restLegend: '丸で囲んだ日＝休息日（連続記録は継続）',
+    restDayA11y: (date: string, amount: string) => `${date}：${amount}、休息日、連続記録は継続`,
+    openDayHint: 'この日の記録を表示します',
   },
 
   onboarding: {
@@ -69,6 +83,14 @@ export const ja: Strings = {
     start: 'はじめる',
     permissionNote:
       'リマインダーをお届けするため、通知の許可をお願いします。',
+  },
+
+  day: {
+    empty: 'この日の記録はありません。',
+    add: '記録を追加',
+    addA11y: (amount: string) => `この日に${amount}を追加`,
+    deleteA11y: (amount: string, time: string) => `${time}の${amount}を削除`,
+    done: '完了',
   },
 
   settings: {
@@ -89,10 +111,20 @@ export const ja: Strings = {
     unitsNote: '量の表示が変わります。データはすべてmlで保存されます。',
     presetSizes: 'プリセットの量（ml）',
     cupA11y: (index: number) => `カップ${index}の量（ミリリットル）`,
+    presetSizesOz: 'プリセットの量（oz）',
+    cupA11yOz: (index: number) => `カップ${index}の量（オンス）`,
     defaultCup: 'いつものカップ',
     defaultCupA11y: (amount: string) => `いつものカップ ${amount}`,
     cupNote: 'リマインダーの「記録」ボタンをタップしたときに記録される量です。',
+    bottleLabel: (units: string) => `マイボトル（${units}）`,
+    bottleA11y: (unitName: string) => `マイボトルの容量（${unitName}）`,
+    bottleNote: '「今日」画面でボトル半分または1本分を記録できます。空欄にするとカップを使います。',
     reminders: 'リマインダー',
+    health: 'ヘルスケア',
+    healthNote: '記録した水分を「ヘルスケア」に保存します。Sipがヘルスケアデータを読み取ることはありません。',
+    healthDenied: '「ヘルスケア」AppでSipを許可してください：「共有」→「App」→「Sip」',
+    quietMode: '静かモード',
+    quietNote: (time: string) => `${time}に1回だけ確認し、目標の半分に届いていないときだけお知らせします。`,
     enableInIosSettings: 'iOSの設定で通知をオンにしてください',
     version: (version: string) => `バージョン ${version}`,
     privacyNote: '記録と設定はこの端末に保存されます。送信されるのは匿名の利用回数だけです。',

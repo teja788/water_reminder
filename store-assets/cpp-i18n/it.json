@@ -1,0 +1,18 @@
+{
+  "widget": { "promo": "Registra un bicchiere dalla schermata Home, senza aprire l’app.", "link": ["widget"] },
+  "reminder": { "promo": "Promemoria gentili durante la giornata, che si fermano appena raggiungi l’obiettivo.", "link": [] },
+  "habit": { "promo": "Una serie che perdona un giorno saltato a settimana, e lo storico di ogni giorno.", "link": ["abitudine", "serie"] },
+  "tracker": { "caption": "Ogni bicchiere, contato", "promo": "Conta ogni bicchiere con un tocco e guarda la bottiglia riempirsi durante il giorno.", "link": ["tracker", "contatore"] },
+  "litres": { "caption": "Registra in litri e ml", "promo": "Obiettivo e bicchieri in ml, e se preferisci puoi inserire l’obiettivo in litri.", "link": ["litri"] },
+  "bottle": { "caption": "La tua giornata riempie una bottiglia", "promo": "Una bottiglia d’acqua che si riempie a ogni bicchiere registrato.", "link": ["bottiglia"] },
+  "glass": { "caption": "Un tocco per bicchiere", "promo": "Tre misure di bicchiere e una quantità a scelta. Un tocco per bicchiere.", "link": ["bicchiere"] },
+  "daily": { "caption": "Bevi abbastanza, ogni giorno", "promo": "Una routine quotidiana dell’acqua, semplice da mantenere.", "link": ["bere"] },
+  "hydration": { "caption": "Idratati, senza assilli", "promo": "Idratati senza assilli: i promemoria si fermano quando raggiungi l’obiettivo.", "link": ["idrata"] },
+  "thirst": { "caption": "Un promemoria prima della sete", "promo": "Promemoria distribuiti nelle ore di veglia, un invito a bere prima della sete.", "link": ["sete"] },
+  "h2o": { "caption": "H2O, sotto controllo", "promo": "Ogni bicchiere di H2O in un unico posto.", "link": [] },
+  "morning": { "caption": "Inizia la giornata con l’acqua", "promo": "I promemoria iniziano quando ti svegli e finiscono prima di dormire.", "link": [] },
+  "notifications": { "caption": "Avvisi gentili, mai spam", "promo": "Notifiche gentili che si fermano appena raggiungi l’obiettivo.", "link": [] },
+  "history": { "caption": "La tua settimana a colpo d’occhio", "promo": "Un grafico di 7 giorni e ogni giorno che hai registrato.", "link": [] },
+  "ipad": { "caption": "Pensato anche per iPad", "promo": "Sip su iPad: la stessa bottiglia, pensata per lo schermo grande.", "link": [] },
+  "simple": { "caption": "Semplice. Una schermata, una bottiglia", "promo": "Una schermata, una bottiglia, un tocco per bicchiere.", "link": [] }
+}

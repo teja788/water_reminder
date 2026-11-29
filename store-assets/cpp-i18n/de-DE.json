@@ -1,0 +1,122 @@
+{
+  "widget": {
+    "promo": "Trag ein Glas direkt vom Home-Bildschirm ein, ohne die App zu öffnen.",
+    "link": [
+      "widget"
+    ]
+  },
+  "reminder": {
+    "promo": "Sanfte Erinnerungen über den Tag, die aufhören, sobald du dein Ziel erreichst.",
+    "link": []
+  },
+  "habit": {
+    "promo": "Eine Serie, die dir einen verpassten Tag pro Woche verzeiht, und ein Verlauf für jeden Tag.",
+    "link": []
+  },
+  "watch": {
+    "caption": "Ein Glas direkt am Handgelenk",
+    "promo": "Sip auf der Apple Watch: Sieh deine Wassermenge von heute und trag ein Glas mit einem Tippen ein.",
+    "link": []
+  },
+  "goal": {
+    "caption": "Ein Tagesziel nach deinem Gewicht",
+    "promo": "Ein vorgeschlagenes Tagesziel nach Gewicht und Aktivität – oder du legst dein eigenes fest.",
+    "link": [
+      "trinkmenge"
+    ]
+  },
+  "quiet": {
+    "caption": "Erinnerungen, die am Ziel aufhören",
+    "promo": "Die Erinnerungen halten sich zurück, wenn du beschäftigt bist, und enden, sobald dein Ziel erreicht ist.",
+    "link": []
+  },
+  "private": {
+    "caption": "Kein Konto. Alles bleibt auf dem Gerät",
+    "promo": "Kein Konto, keine Anmeldung. Dein Trinkprotokoll bleibt auf deinem Gerät.",
+    "link": []
+  },
+  "litres": {
+    "caption": "Zähle in Litern und ml",
+    "promo": "Tagesziel und Gläser in ml – dein Ziel kannst du auch in Litern eingeben.",
+    "link": [
+      "liter"
+    ]
+  },
+  "bottle": {
+    "caption": "Dein Tag füllt eine Flasche",
+    "promo": "Eine Wasserflasche, die sich mit jedem eingetragenen Glas füllt.",
+    "link": [
+      "flasche"
+    ]
+  },
+  "glass": {
+    "caption": "Ein Tippen pro Glas",
+    "promo": "Drei Glasgrößen und eine eigene Menge. Ein Tippen pro Glas.",
+    "link": [
+      "glas"
+    ]
+  },
+  "daily": {
+    "caption": "Genug trinken, jeden Tag",
+    "promo": "Eine einfache tägliche Trinkroutine, die du gut durchhältst.",
+    "link": [
+      "trinkwasser"
+    ]
+  },
+  "hydration": {
+    "caption": "Gut hydriert, ganz in Ruhe",
+    "promo": "Bleib hydriert, ohne genervt zu werden: Die Erinnerungen enden, sobald dein Ziel erreicht ist.",
+    "link": [
+      "hydration"
+    ]
+  },
+  "workout": {
+    "caption": "Nach jedem Training auffüllen",
+    "promo": "Trag nach jedem Training ein Glas ein und sieh, wie sich dein Tag füllt.",
+    "link": []
+  },
+  "office": {
+    "caption": "Eine Wasserpause zwischen Meetings",
+    "promo": "Sanfte Wasserpausen, verteilt über deinen Arbeitstag.",
+    "link": []
+  },
+  "morning": {
+    "caption": "Starte den Tag mit Wasser",
+    "promo": "Die Erinnerungen beginnen, wenn du aufwachst, und enden, bevor du schlafen gehst.",
+    "link": []
+  },
+  "notifications": {
+    "caption": "Sanfte Hinweise, nie Spam",
+    "promo": "Sanfte Mitteilungen, die aufhören, sobald dein Ziel erreicht ist.",
+    "link": []
+  },
+  "snooze": {
+    "caption": "„Nicht jetzt“ pausiert eine Stunde",
+    "promo": "Gerade keine Zeit? Tippe auf „Nicht jetzt“, und die Erinnerungen warten eine Stunde.",
+    "link": []
+  },
+  "history": {
+    "caption": "Deine Woche auf einen Blick",
+    "promo": "Ein 7-Tage-Diagramm und jeder Tag, den du eingetragen hast.",
+    "link": [
+      "wassertracker"
+    ]
+  },
+  "ipad": {
+    "caption": "Auch fürs iPad gemacht",
+    "promo": "Sip auf dem iPad: dieselbe Flasche, gemacht für den größeren Bildschirm.",
+    "link": []
+  },
+  "simple": {
+    "caption": "Einfach. Ein Bildschirm, eine Flasche",
+    "promo": "Ein Bildschirm, eine Flasche, ein Tippen pro Glas.",
+    "link": []
+  },
+  "counter": {
+    "caption": "Ein Wasserzähler, der einfach läuft",
+    "promo": "Ein Wasserzähler, der einfach funktioniert.",
+    "link": [
+      "wasserzähler"
+    ]
+  }
+}

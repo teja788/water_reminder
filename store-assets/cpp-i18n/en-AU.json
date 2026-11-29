@@ -1,0 +1,24 @@
+{
+  "watch": {
+    "caption": "Log a glass from your wrist",
+    "promo": "Sip on Apple Watch: see today's water and log a glass with one tap.",
+    "link": []
+  },
+  "ounces": {
+    "caption": "Track in ounces",
+    "promo": "Goal, cups and history in ounces, with your weight in pounds.",
+    "link": []
+  },
+  "litres": {
+    "caption": "Track in litres and ml",
+    "promo": "Goal and cups in ml, type a goal in litres if you like.",
+    "link": [
+      "litre"
+    ]
+  },
+  "selfcare": {
+    "caption": "A small daily act of care",
+    "promo": "A glass of water, a small daily act of care.",
+    "link": []
+  }
+}

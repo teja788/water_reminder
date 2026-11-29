@@ -1,0 +1,192 @@
+import type { Strings } from './en';
+
+export const id: Strings = {
+  tabs: {
+    today: 'Hari Ini',
+    history: 'Riwayat',
+    settings: 'Pengaturan',
+  },
+
+  home: {
+    remindersOff: 'Pengingat mati',
+    doneForToday: 'Selesai untuk hari ini — tidak ada pengingat lagi',
+    nextReminder: (time: string) => `Pengingat berikutnya sekitar pukul ${time}`,
+    noneTonight: 'Tidak ada pengingat lagi malam ini — sampai besok',
+    widgetTipTitle: 'Catat dari Layar Utama',
+    widgetTipBody: 'Sentuh dan tahan Layar Utama, ketuk Edit atau +, lalu tambahkan widget Sip.',
+    widgetTipDismiss: 'Mengerti',
+    todayList: 'Minuman hari ini',
+    quietTitle: 'Kebiasaanmu sudah terbentuk',
+    quietBody: (time: string) =>
+      `Kamu mencapai target hampir setiap hari. Sip bisa jadi tenang: cukup satu pengecekan pukul ${time}, hanya jika kamu belum mencapai setengah target.`,
+    quietYes: 'Mode tenang',
+    quietNo: 'Tetap ingatkan',
+    bottles: (done: string, total: string) => `${done} dari ${total} botol`,
+  },
+
+  bottle: {
+    goalReached: 'Target tercapai! 🎉',
+    ofGoal: (goal: string) => `dari ${goal}`,
+    progressA11y: (total: string, goal: string) => `${total} dari ${goal}`,
+    paceA11y: (percent: string) => `Dengan laju yang stabil, sekarang kamu sekitar ${percent}`,
+  },
+
+  log: {
+    custom: 'Lainnya…',
+    undoLast: 'Urungkan',
+    customTitle: 'Jumlah lain',
+    cancel: 'Batal',
+    submit: 'Catat',
+    amountInMl: 'Jumlah dalam mililiter',
+    amountInOz: 'Jumlah dalam ons cairan',
+    logAmountA11y: (amount: string) => `Catat ${amount}`,
+    customA11y: 'Catat jumlah lain',
+    undoA11y: 'Urungkan minuman terakhir',
+    closeCustomA11y: 'Tutup jumlah lain',
+    submitA11y: 'Catat jumlah ini',
+  },
+
+  history: {
+    title: 'Riwayat',
+    streak: (days: number) => `🔥 ${days} hari beruntun`,
+    noStreak: 'Mulai rekor beruntunmu hari ini',
+    sectionWeek: '7 HARI TERAKHIR',
+    sectionAll: 'SEMUA RIWAYAT',
+    emptyWeek: 'Belum ada catatan minum minggu ini',
+    emptyAll: 'Belum ada catatan. Hari-harimu akan muncul di sini.',
+    legend: (goal: string) => `Hijau = target harian ${goal} tercapai`,
+    showEarlier: (hidden: number) => `Tampilkan hari sebelumnya (${hidden})`,
+    showEarlierA11y: (hidden: number) => `Tampilkan hari sebelumnya, ${hidden} lagi`,
+    barA11y: (date: string, amount: string, isToday: boolean, met: boolean) =>
+      `${date}${isToday ? ', hari ini' : ''}: ${amount}${met ? ', target tercapai' : ''}`,
+    rowA11y: (date: string, amount: string, met: boolean) =>
+      `${date}: ${amount}${met ? ', target tercapai' : ''}`,
+    weekCount: (met: number) => `${met} dari 7 hari terakhir mencapai target`,
+    restKept: 'Satu hari terlewat per minggu tidak memutus rekor beruntunmu',
+    section30: '30 HARI TERAKHIR',
+    restLegend: 'Hari berlingkar = hari istirahat, rekor beruntun aman',
+    restDayA11y: (date: string, amount: string) => `${date}: ${amount}, hari istirahat, rekor beruntun aman`,
+    openDayHint: 'Menampilkan minuman pada hari tersebut',
+  },
+
+  onboarding: {
+    title: 'Yuk, atur target harianmu',
+    subtitle: 'Isi sedikit data, lalu kamu siap minum.',
+    suggestedGoal: 'Saran target harian',
+    changeBelow: 'Ubah di bawah kalau kamu punya target sendiri.',
+    enterWeight: 'Masukkan berat badanmu untuk melihat saran.',
+    goalLabel: (units: string) => `Target harian (${units})`,
+    goalA11y: (unitName: string) => `Target harian dalam ${unitName}`,
+    goalRange: (min: string, max: string, units: string) =>
+      `Masukkan target antara ${min} dan ${max} ${units}`,
+    unitsLabel: 'Satuan',
+    start: 'Mulai',
+    permissionNote:
+      'Kami akan meminta izin notifikasi supaya pengingat bisa sampai ke kamu.',
+  },
+
+  day: {
+    empty: 'Tidak ada catatan pada hari tersebut.',
+    add: 'Tambah minuman',
+    addA11y: (amount: string) => `Tambahkan ${amount} ke hari tersebut`,
+    deleteA11y: (amount: string, time: string) => `Hapus ${amount} pukul ${time}`,
+    done: 'Selesai',
+  },
+
+  settings: {
+    title: 'Pengaturan',
+    sectionGoal: 'TARGET HARIAN',
+    sectionUnits: 'SATUAN',
+    sectionSchedule: 'JADWAL',
+    sectionCups: 'GELAS',
+    sectionReminders: 'PENGINGAT',
+    sectionAbout: 'TENTANG',
+    suggested: 'Saran',
+    useSuggested: 'Pakai saran',
+    useSuggestedA11y: 'Pakai target yang disarankan',
+    goalLabel: 'Target harian (ml / L)',
+    goalA11y: 'Target harian dalam mililiter',
+    goalRange: (min: string, max: string) =>
+      `Masukkan target antara ${min} dan ${max} ml`,
+    unitsNote: 'Hanya mengubah cara jumlah ditampilkan. Semua tetap disimpan dalam ml.',
+    presetSizes: 'Ukuran gelas (ml)',
+    cupA11y: (index: number) => `Ukuran gelas ${index} dalam mililiter`,
+    presetSizesOz: 'Ukuran gelas (oz)',
+    cupA11yOz: (index: number) => `Ukuran gelas ${index} dalam ons cairan`,
+    defaultCup: 'Gelas bawaan',
+    defaultCupA11y: (amount: string) => `Gelas bawaan ${amount}`,
+    cupNote: 'Dicatat saat kamu mengetuk tombol catat cepat di pengingat.',
+    bottleLabel: (units: string) => `Botolku (${units})`,
+    bottleA11y: (unitName: string) => `Ukuran botolmu dalam ${unitName}`,
+    bottleNote: 'Catat setengah atau satu botol di Hari Ini. Kosongkan untuk memakai gelas.',
+    reminders: 'Pengingat',
+    health: 'Apple Kesehatan',
+    healthNote: 'Menyimpan air yang kamu catat ke Apple Kesehatan. Sip tidak pernah membaca data kesehatanmu.',
+    healthDenied: 'Izinkan Sip di app Kesehatan: Berbagi → App → Sip.',
+    quietMode: 'Mode tenang',
+    quietNote: (time: string) => `Satu pengecekan pukul ${time}, hanya jika kamu belum mencapai setengah target.`,
+    enableInIosSettings: 'Nyalakan notifikasi di Pengaturan iOS',
+    version: (version: string) => `Versi ${version}`,
+    privacyNote: 'Catatan minum dan pengaturanmu tetap di perangkat ini. Hanya hitungan penggunaan anonim yang dikirim.',
+    rate: 'Beri Nilai Sip',
+    rateA11y: 'Beri nilai Sip di App Store',
+  },
+
+  fields: {
+    weightLabel: 'Berat badanmu (kg)',
+    weightA11y: 'Berat badanmu dalam kilogram',
+    weightLabelLb: 'Berat badanmu (lb)',
+    weightA11yLb: 'Berat badanmu dalam pon',
+    activityLabel: 'Tingkat aktivitas',
+    sedentary: 'Jarang bergerak',
+    moderate: 'Sedang',
+    active: 'Aktif',
+    wakeLabel: 'Aku bangun sekitar pukul',
+    sleepLabel: 'Aku tidur sekitar pukul',
+    wakeA11y: (time: string) => `Bangun pukul ${time}`,
+    sleepA11y: (time: string) => `Tidur pukul ${time}`,
+    showMl: 'Tampilkan dalam mililiter',
+    showOz: 'Tampilkan dalam ons cairan',
+    unitNameMl: 'mililiter',
+    unitNameOz: 'ons cairan',
+  },
+
+  widget: {
+    add: (amount: string) => `+${amount}`,
+    toGo: (amount: string) => `${amount} lagi`,
+    done: 'Target tercapai',
+  },
+
+  notice: {
+    paceTitle: 'Pelan-pelan dulu',
+    paceBody: (limit: string) =>
+      `Itu lebih dari ${limit} dalam satu jam terakhir. Ginjal hanya bisa membuang sekitar sebanyak itu per jam, dan minum lebih cepat mengencerkan natrium dalam darahmu. Minum sedikit-sedikit tapi rutin lebih baik daripada sekaligus banyak.`,
+    paceTail: 'Sakit kepala, mual, atau linglung? Bicaralah dengan dokter.',
+    dailyTitle: 'Wah, banyak juga hari ini',
+    dailyBody: (total: string, low: string, high: string) =>
+      `Lebih dari ${total} tercatat hari ini. Sebagian besar panduan berkisar ${low} sampai ${high} per hari, termasuk dari makanan — lebih dari itu tidak apa-apa kalau kamu banyak berkeringat. Mulai sekarang, biarkan rasa haus yang memandu.`,
+    learnMore: 'Kenapa ini penting',
+    learnMoreA11y: 'Kenapa ini penting — membuka halaman web',
+  },
+
+  notifications: {
+    quickLog: (amount: string) => `Catat ${amount}`,
+    snooze: 'Nanti saja (1 jam)',
+    messages: [
+      ['Waktunya minum 💧', 'Segelas air putih sekarang, biar targetmu tetap terkejar.'],
+      ['Cek hidrasi', 'Tubuhmu bakal berterima kasih untuk seteguk air.'],
+      ['Jeda minum', 'Sedikit demi sedikit, lama-lama jadi bukit.'],
+      ['Sudah haus?', 'Segelas air putih kayaknya pas banget sekarang.'],
+      ['Terus mengalir', 'Targetmu hari ini lebih dekat dari yang kamu kira.'],
+      ['Pengingat Sip', 'Luangkan waktu sebentar — minum air dulu, yuk.'],
+      ['Jam minum air', 'Segelas sekarang lebih baik daripada mengejar nanti.'],
+      ['Tetap segar', 'Sedikit air, besar artinya.'],
+    ] as Array<[string, string]>,
+    softMessages: [
+      ['Nanti kami sapa lagi', 'Kapan pun kamu sempat, segelas air putih.'],
+      ['Santai saja', 'Minum saat kamu bisa. Kami tidak akan mengganggu.'],
+      ['Masih di sini', 'Sedikit air, kapan pun kamu siap.'],
+      ['Colekan pelan', 'Lagi sibuk? Pengingatnya kami jarangkan.'],
+    ] as Array<[string, string]>,
+  },
+};
