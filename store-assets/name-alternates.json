@@ -12,20 +12,20 @@
     "Sip: Beu Aigua Cada Dia"
   ],
   "cs": [
-    "Sip: Připomínka pití vody",
-    "Sip: Pití vody a pitný režim"
+    "Sip: Pití vody a pitný režim",
+    "Sip: Pitný režim a připomínky"
   ],
   "da": [
     "Sip: Vandpåmindelse & Log",
     "Sip – Drik Mere Vand"
   ],
   "el": [
-    "Sip: Πίνε Νερό & Ενυδάτωση",
-    "Sip: Υπενθύμιση για Νερό"
+    "Sip: Υπενθύμιση για Νερό",
+    "Sip: Υπενθύμιση Νερού"
   ],
   "fi": [
-    "Sip: Vesimuistutus & Seuranta",
-    "Sip – Juo Enemmän Vettä"
+    "Sip – Juo Enemmän Vettä",
+    "Sip: Juo vettä – muistutus"
   ],
   "fr-CA": [
     "Sip : rappel pour s'hydrater",
@@ -80,32 +80,32 @@
     "Sip: ਪਾਣੀ ਦਾ ਹਿਸਾਬ ਤੇ ਰਿਮਾਈਂਡਰ"
   ],
   "pt-PT": [
-    "Sip: Beber Água e Hidratação",
-    "Sip: Lembrete de Água Diário"
+    "Sip: Lembrete de Água Diário",
+    "Sip: Lembrete para Beber Água"
   ],
   "ro": [
-    "Sip: Bea apă – memento zilnic",
-    "Sip: Memento pentru apă"
+    "Sip: Memento pentru apă",
+    "Sip: Memento apă și hidratare"
   ],
   "ru": [
     "Sip: Пить воду — напоминание",
     "Sip: Водный баланс и трекер"
   ],
   "sk": [
-    "Sip: Pripomienka pitia vody",
-    "Sip: Pitie vody a pitný režim"
+    "Sip: Pitie vody a pitný režim",
+    "Sip: Pitný režim a pripomienky"
   ],
   "sl-SI": [
-    "Sip: Pitje vode in opomnik",
-    "Sip: Opomnik za vodo"
+    "Sip: Opomnik za vodo",
+    "Sip: Opomnik za pitje vode"
   ],
   "sv": [
     "Sip: Vattenkoll & Påminnelse",
     "Sip – Drick Mer Vatten"
   ],
   "ta-IN": [
-    "Sip: நீர் நினைவூட்டி & பதிவு",
-    "Sip: நீர் குடிக்க நினைவூட்டி"
+    "Sip: நீர் குடிக்க நினைவூட்டி",
+    "Sip: தண்ணீர் நினைவூட்டல்"
   ],
   "te-IN": [
     "Sip: నీటి రిమైండర్ & ట్రాకర్",
@@ -120,8 +120,8 @@
     "Sip: Водний баланс і трекер"
   ],
   "ur-PK": [
-    "Sip: پانی ریمائنڈر اور ٹریکر",
-    "Sip: پانی پیئیں - روزانہ الارم"
+    "Sip: پانی پیئیں - روزانہ الارم",
+    "Sip: پانی پینے کی یاد دہانی"
   ],
   "vi": [
     "Sip: Nhắc Uống Nước Mỗi Ngày",
