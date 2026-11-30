@@ -1,0 +1,16 @@
+{
+  "litres": {
+    "caption": "Licz w litrach i ml",
+    "promo": "Cel i szklanki w ml, a cel możesz też wpisać w litrach.",
+    "link": [
+      "litry"
+    ]
+  },
+  "counter": {
+    "caption": "Licznik wody, który po prostu działa",
+    "promo": "Licznik wody, który po prostu działa.",
+    "link": [
+      "licznik"
+    ]
+  }
+}

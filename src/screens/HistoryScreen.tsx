@@ -3,12 +3,14 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Theme } from '../theme';
 import { Settings } from '../types';
 import { HydrationState } from '../state';
+import { t } from '../i18n';
 import {
   DayTotal,
   dailyTotals,
   formatAmount,
   loggedDayTotals,
 } from '../logic/hydration';
+import DaySheet from '../components/DaySheet';
 
 /** Fixed drawing area for the 7-day chart, in points. */
 const CHART_HEIGHT = 140;
@@ -61,8 +63,9 @@ function Bar(props: {
   scaleMl: number;
   isToday: boolean;
   units: Settings['units'];
+  onPress: () => void;
 }): React.JSX.Element {
-  const { theme, day, goalMl, scaleMl, isToday, units } = props;
+  const { theme, day, goalMl, scaleMl, isToday, units, onPress } = props;
   const ratio = day.totalMl / scaleMl;
   // A corrupt goal (NaN from a bad persisted blob) must not produce a NaN
   // height, which React Native would reject at layout time.
@@ -75,11 +78,16 @@ function Bar(props: {
   const label = weekdayInitial(day.dayStart);
 
   return (
-    <View
-      accessible
-      accessibilityLabel={`${shortDate(day.dayStart)}${
-        isToday ? ', today' : ''
-      }: ${formatAmount(day.totalMl, units)}${met ? ', goal met' : ''}`}
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityHint={t.history.openDayHint}
+      accessibilityLabel={t.history.barA11y(
+        shortDate(day.dayStart),
+        formatAmount(day.totalMl, units),
+        isToday,
+        met
+      )}
       style={[
         styles.column,
         isToday && { backgroundColor: theme.accentSoft },
@@ -109,6 +117,58 @@ function Bar(props: {
       >
         {label}
       </Text>
+    </Pressable>
+  );
+}
+
+/** 30 days, oldest first: shade = share of the goal, green = met, ring = the
+ *  missed day the streak forgave. Tap opens that day. */
+function MonthGrid(props: {
+  theme: Theme;
+  days: DayTotal[];
+  goalMl: number;
+  forgiven: string[];
+  units: Settings['units'];
+  onPress: (dayStart: number) => void;
+}): React.JSX.Element {
+  const { theme, days, goalMl, forgiven, units, onPress } = props;
+  return (
+    <View style={styles.grid}>
+      {[0, 10, 20].map((start) => (
+      <View key={start} style={styles.gridRow}>
+      {days.slice(start, start + 10).map((day) => {
+        const ratio = goalMl > 0 ? Math.min(1, day.totalMl / goalMl) : 0;
+        const met = goalMl > 0 && day.totalMl >= goalMl;
+        const rest = forgiven.includes(day.key);
+        const date = shortDate(day.dayStart);
+        const amount = formatAmount(day.totalMl, units);
+        return (
+          <Pressable
+            key={day.key}
+            onPress={() => onPress(day.dayStart)}
+            accessibilityRole="button"
+            accessibilityHint={t.history.openDayHint}
+            accessibilityLabel={rest ? t.history.restDayA11y(date, amount) : t.history.rowA11y(date, amount, met)}
+            style={[
+              styles.tile,
+              { backgroundColor: theme.border },
+              rest && { borderWidth: 2, borderColor: theme.success },
+            ]}
+          >
+            {day.totalMl > 0 && (
+              <View
+                style={[
+                  StyleSheet.absoluteFill,
+                  styles.tileFill,
+                  { backgroundColor: met ? theme.success : theme.accent, opacity: met ? 1 : 0.25 + 0.6 * ratio },
+                ]}
+              />
+            )}
+          </Pressable>
+        );
+      })}
+      </View>
+      ))}
     </View>
   );
 }
@@ -119,7 +179,9 @@ export default function HistoryScreen(props: {
   settings: Settings;
 }): React.JSX.Element {
   const { theme, hydration, settings } = props;
-  const { entries, streak } = hydration;
+  const { entries, streak, streakForgiven } = hydration;
+  // The day whose drinks are open in the sheet (local midnight), or null.
+  const [openDay, setOpenDay] = useState<number | null>(null);
 
   // Deliberately NOT memoized: a memo keyed on [entries] would cache this
   // `new Date()`, so backgrounding on this tab over midnight would leave the
@@ -133,6 +195,8 @@ export default function HistoryScreen(props: {
   // the bars stay proportional to the week's own highest day.
   const scaleMl = Math.max(highest, settings.goalMl > 0 ? settings.goalMl : 0) || 1;
   const todayKey = days7[days7.length - 1].key;
+  const days30 = dailyTotals(entries, 30, new Date());
+  const metThisWeek = days7.filter((d) => settings.goalMl > 0 && d.totalMl >= settings.goalMl).length;
   const weekIsEmpty = highest === 0;
 
   const loggedDays = loggedDayTotals(entries);
@@ -143,7 +207,7 @@ export default function HistoryScreen(props: {
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
       <Text maxFontSizeMultiplier={1.5} style={[styles.title, { color: theme.text }]}>
-        History
+        {t.history.title}
       </Text>
 
       <View
@@ -157,17 +221,27 @@ export default function HistoryScreen(props: {
           maxFontSizeMultiplier={1.5}
           style={[styles.streakText, { color: streak > 0 ? theme.text : theme.textSecondary }]}
         >
-          {streak > 0 ? `🔥 ${streak}-day streak` : 'Start your streak today'}
+          {streak > 0 ? t.history.streak(streak) : t.history.noStreak}
         </Text>
+        {!weekIsEmpty && (
+          <Text maxFontSizeMultiplier={1.5} style={[styles.streakSub, { color: theme.textSecondary }]}>
+            {t.history.weekCount(metThisWeek)}
+          </Text>
+        )}
+        {streakForgiven.length > 0 && (
+          <Text maxFontSizeMultiplier={1.5} style={[styles.streakSub, { color: theme.success }]}>
+            {t.history.restKept}
+          </Text>
+        )}
       </View>
 
-      <Section theme={theme} title="LAST 7 DAYS">
+      <Section theme={theme} title={t.history.sectionWeek}>
         {weekIsEmpty ? (
           <Text
             maxFontSizeMultiplier={1.5}
             style={[styles.empty, { color: theme.textSecondary }]}
           >
-            No drinks logged this week
+            {t.history.emptyWeek}
           </Text>
         ) : (
           <>
@@ -181,6 +255,7 @@ export default function HistoryScreen(props: {
                   scaleMl={scaleMl}
                   isToday={day.key === todayKey}
                   units={settings.units}
+                  onPress={() => setOpenDay(day.dayStart)}
                 />
               ))}
             </View>
@@ -191,34 +266,52 @@ export default function HistoryScreen(props: {
               maxFontSizeMultiplier={1.5}
               style={[styles.note, { color: theme.textSecondary }]}
             >
-              {`Green = daily goal ${formatAmount(
-                settings.goalMl,
-                settings.units
-              )} met`}
+              {t.history.legend(
+                formatAmount(settings.goalMl, settings.units)
+              )}
             </Text>
           </>
         )}
       </Section>
 
-      <Section theme={theme} title="ALL HISTORY">
+      <Section theme={theme} title={t.history.section30}>
+        <MonthGrid
+          theme={theme}
+          days={days30}
+          goalMl={settings.goalMl}
+          forgiven={streakForgiven}
+          units={settings.units}
+          onPress={setOpenDay}
+        />
+        {streakForgiven.length > 0 && (
+          <Text maxFontSizeMultiplier={1.5} style={[styles.note, { color: theme.textSecondary }]}>
+            {t.history.restLegend}
+          </Text>
+        )}
+      </Section>
+
+      <Section theme={theme} title={t.history.sectionAll}>
         {loggedDays.length === 0 ? (
           <Text
             maxFontSizeMultiplier={1.5}
             style={[styles.empty, { color: theme.textSecondary }]}
           >
-            Nothing logged yet. Your days will show up here.
+            {t.history.emptyAll}
           </Text>
         ) : (
           visibleDays.map((day, index) => {
             const met = settings.goalMl > 0 && day.totalMl >= settings.goalMl;
             return (
-              <View
+              <Pressable
                 key={day.key}
-                accessible
-                accessibilityLabel={`${shortDate(day.dayStart)}: ${formatAmount(
-                  day.totalMl,
-                  settings.units
-                )}${met ? ', goal met' : ''}`}
+                onPress={() => setOpenDay(day.dayStart)}
+                accessibilityRole="button"
+                accessibilityHint={t.history.openDayHint}
+                accessibilityLabel={t.history.rowA11y(
+                  shortDate(day.dayStart),
+                  formatAmount(day.totalMl, settings.units),
+                  met
+                )}
                 style={[
                   styles.row,
                   index > 0 && { borderTopWidth: StyleSheet.hairlineWidth },
@@ -252,7 +345,7 @@ export default function HistoryScreen(props: {
                     </Text>
                   )}
                 </View>
-              </View>
+              </Pressable>
             );
           })
         )}
@@ -260,7 +353,7 @@ export default function HistoryScreen(props: {
           <Pressable
             onPress={() => setVisibleRows((n) => n + HISTORY_ROWS_STEP)}
             accessibilityRole="button"
-            accessibilityLabel={`Show earlier days, ${hiddenCount} more`}
+            accessibilityLabel={t.history.showEarlierA11y(hiddenCount)}
             style={({ pressed }) => [
               styles.moreButton,
               {
@@ -275,11 +368,21 @@ export default function HistoryScreen(props: {
               maxFontSizeMultiplier={1.5}
               style={[styles.moreLabel, { color: theme.accent }]}
             >
-              {`Show earlier days (${hiddenCount})`}
+              {t.history.showEarlier(hiddenCount)}
             </Text>
           </Pressable>
         )}
       </Section>
+
+      <DaySheet
+        theme={theme}
+        dayStart={openDay}
+        entries={entries}
+        settings={settings}
+        onAdd={hydration.addDrinkAt}
+        onDelete={hydration.deleteDrink}
+        onClose={() => setOpenDay(null)}
+      />
     </ScrollView>
   );
 }
@@ -290,6 +393,11 @@ const styles = StyleSheet.create({
     paddingTop: 64,
     paddingHorizontal: 22,
     paddingBottom: 40,
+    // Tablets: keep the column readable instead of stretching it across a
+    // 1024pt-wide iPad.
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
   },
   title: { fontSize: 27, fontWeight: '700', letterSpacing: 0.2, marginBottom: 18 },
   section: { marginBottom: 18 },
@@ -310,6 +418,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   streakText: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
+  streakSub: { fontSize: 13, fontWeight: '600', textAlign: 'center', marginTop: 6 },
+  grid: { gap: 6 },
+  gridRow: { flexDirection: 'row', gap: 6 },
+  tile: { flex: 1, aspectRatio: 1, borderRadius: 6, overflow: 'hidden' },
+  tileFill: { borderRadius: 6 },
   chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',

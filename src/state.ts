@@ -1,15 +1,46 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import * as Haptics from 'expo-haptics';
 import { DrinkEntry, Settings, makeEntryId } from './types';
 import { loadEntries, loadSettings, saveEntries, saveSettings } from './storage';
-import { currentStreak, totalForDay } from './logic/hydration';
+import { loggedDayTotals, streakDetails, totalForDay } from './logic/hydration';
+import { IntakeNotice, intakeNotice } from './logic/intake';
 import { computeTodayReminderTimes } from './logic/reminders';
 import {
   ACTION_LOG_DEFAULT,
+  ACTION_SNOOZE,
+  SNOOZE_MS,
   rescheduleReminders,
   setupQuickLogCategory,
 } from './notifications';
+import { maybeRequestReview } from './review';
+import { onWidgetTap, syncWidget } from './widget';
+import { onWatchDrink, syncWatch } from './watch';
+import { syncHealth } from './health';
+import { noteInAppDrink } from './selfLed';
+import { count } from './analytics';
+
+/** Rating ask after a drink lands (in-app or widget). The policy in
+ *  ./logic/review decides; this only gathers its inputs. */
+function askForReview(entries: DrinkEntry[], s: Settings): void {
+  const now = Date.now();
+  // Asking for five stars in the same breath as "you are drinking too fast"
+  // reads badly, so a live notice takes the moment.
+  if (intakeNotice({ entries, goalMl: s.goalMl, now })) {
+    return;
+  }
+  void maybeRequestReview({
+    todayTotalMl: totalForDay(entries, now),
+    goalMl: s.goalMl,
+    goalDays: loggedDayTotals(entries).filter((d) => d.totalMl >= s.goalMl).length,
+  });
+}
+
+// expo-notifications has no web implementation and this hook throws there,
+// blanking the iPad Safari test build. Fixed per platform, so hook order holds.
+const useLastNotificationResponse =
+  Platform.OS === 'web' ? () => undefined : Notifications.useLastNotificationResponse;
 
 export interface HydrationState {
   /** False until AsyncStorage has been read. */
@@ -19,9 +50,16 @@ export interface HydrationState {
   entries: DrinkEntry[];
   todayTotalMl: number;
   streak: number;
+  /** Day keys of the missed days the streak forgave (shown in History). */
+  streakForgiven: string[];
   /** First upcoming reminder today, or null. */
   nextReminder: Date | null;
+  /** Gentle over-drinking notice to show, or null. */
+  notice: IntakeNotice;
   logDrink: (amountMl: number, timestampMs?: number) => void;
+  /** A forgotten drink added from a day's sheet in History (no rating ask, no reminder count). */
+  addDrinkAt: (amountMl: number, timestampMs: number) => void;
+  deleteDrink: (id: string) => void;
   undoLast: () => void;
   updateSettings: (next: Settings) => void;
 }
@@ -38,6 +76,13 @@ export function useHydration(): HydrationState {
   // the day-based memos below to recompute — without it, an app backgrounded
   // over midnight would keep showing yesterday's totals.
   const [nowTick, setNowTick] = useState(() => Date.now());
+  // Set by the notification's "Not now" action: no reminder before this.
+  // ponytail: in memory only — an app kill inside the hour forgets the snooze
+  // and the next reminder comes 45 min after relaunch; persist it if that bites.
+  const snoozeRef = useRef(0);
+  // Synchronous mirror of `settings` (set wherever settings are), for async
+  // work that must act on the settings current when it resumes.
+  const settingsRef = useRef<Settings | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -56,6 +101,7 @@ export function useHydration(): HydrationState {
           // here would skip setReady(true) and hang the loading screen forever.
         }
       }
+      settingsRef.current = s;
       setSettings(s);
       entriesRef.current = e;
       setEntries(e);
@@ -64,8 +110,9 @@ export function useHydration(): HydrationState {
         // Enqueue synchronously, before yielding: this baseline reschedule
         // must be ordered ahead of any reschedule a pending quick-log effect
         // enqueues, so the quick-log's (higher) total is the queue's last word.
-        void rescheduleReminders(s, totalForDay(e, Date.now()));
+        void rescheduleReminders(s, e, snoozeRef.current);
         void setupQuickLogCategory(s.defaultCupMl, s.units);
+        void importDrinks();
       }
     })();
   }, []);
@@ -75,8 +122,8 @@ export function useHydration(): HydrationState {
     [entries, nowTick]
   );
 
-  const streak = useMemo(
-    () => (settings ? currentStreak(entries, settings.goalMl, new Date()) : 0),
+  const streakInfo = useMemo(
+    () => (settings ? streakDetails(entries, settings.goalMl, new Date()) : { days: 0, forgiven: [] }),
     [entries, settings, nowTick]
   );
 
@@ -84,21 +131,91 @@ export function useHydration(): HydrationState {
     if (!settings) {
       return null;
     }
-    const times = computeTodayReminderTimes(new Date(), settings, todayTotalMl);
+    const times = computeTodayReminderTimes(new Date(), settings, entries, snoozeRef.current);
     return times.length > 0 ? times[0] : null;
-  }, [settings, todayTotalMl, nowTick]);
+  }, [settings, entries, nowTick]);
+
+  const notice = useMemo(
+    () =>
+      settings
+        ? intakeNotice({ entries, goalMl: settings.goalMl, now: Date.now() })
+        : null,
+    [entries, settings, nowTick]
+  );
+
+  // The pace notice is about a rolling hour, so it has to expire on its own —
+  // nowTick alone only moves on a log or a return to foreground, which would
+  // leave the card sitting there all evening. One minute is finer than the
+  // notice needs and costs nothing; the interval exists only while it shows.
+  useEffect(() => {
+    if (notice !== 'pace') {
+      return;
+    }
+    const id = setInterval(() => setNowTick(Date.now()), 60 * 1000);
+    return () => clearInterval(id);
+  }, [notice]);
+
+  const commitEntries = useCallback((next: DrinkEntry[], s: Settings | null) => {
+    // Backoff note: every reschedule restarts the unanswered count, so opening
+    // the app without logging brings back the firmer reminders. Deliberate —
+    // opening the app is attention; counting fired reminders would need state.
+    // ponytail: undo then re-log across the goal counts the goal twice; fine for totals.
+    if (s) {
+      const now = Date.now();
+      if (totalForDay(entriesRef.current, now) < s.goalMl && totalForDay(next, now) >= s.goalMl) {
+        count({ goal: 1 });
+      }
+    }
+    entriesRef.current = next;
+    setEntries(next);
+    void saveEntries(next);
+    void syncHealth(next, s);
+    if (s) {
+      void rescheduleReminders(s, next, snoozeRef.current);
+    }
+  }, []);
+
+  // Drinks logged off the phone: on the home-screen widget (kept in the
+  // widget's own storage) and on the Apple Watch (queued by the native
+  // module). Both are collected on launch, on foreground, on a live tap, and
+  // before every widget/Watch update, backdated to the tap, so a tap from
+  // yesterday lands on yesterday.
+  const importDrinks = useCallback(() => {
+    const add = (drinks: Array<{ t: number; ml: number }>, source: 'drink.widget' | 'drink.watch') => {
+      count({ drink: drinks.length, [source]: drinks.length });
+      const next = [
+        ...entriesRef.current,
+        ...drinks.map((d) => ({ id: makeEntryId(d.t), timestamp: d.t, amountMl: d.ml })),
+      ];
+      commitEntries(next, settingsRef.current);
+      // Widget and Watch users log without opening the app, so this import
+      // (on launch/foreground) is the only moment they could be asked.
+      if (settingsRef.current) {
+        askForReview(next, settingsRef.current);
+      }
+    };
+    syncWatch(
+      () => settingsRef.current,
+      () => entriesRef.current,
+      (drinks) => add(drinks, 'drink.watch')
+    );
+    return syncWidget(
+      () => settingsRef.current,
+      () => entriesRef.current,
+      (drinks) => add(drinks, 'drink.widget')
+    );
+  }, [commitEntries]);
 
   const persistEntries = useCallback(
     (update: (prev: DrinkEntry[]) => DrinkEntry[], s: Settings | null) => {
       const next = update(entriesRef.current);
-      entriesRef.current = next;
-      setEntries(next);
-      void saveEntries(next);
+      commitEntries(next, s);
       if (s) {
-        void rescheduleReminders(s, totalForDay(next, Date.now()));
+        void importDrinks();
       }
+      return next;
     },
-    []
+    [commitEntries, importDrinks]
   );
 
   const logDrink = useCallback(
@@ -109,7 +226,46 @@ export function useHydration(): HydrationState {
         timestamp: ts,
         amountMl,
       };
-      persistEntries((prev) => [...prev, entry], settings);
+      // Only a notification's quick-log passes a timestamp.
+      count(timestampMs === undefined ? { drink: 1 } : { drink: 1, 'drink.reminder': 1 });
+      if (timestampMs === undefined) {
+        void noteInAppDrink(ts);
+      }
+      const prevTodayMl = totalForDay(entriesRef.current, Date.now());
+      const next = persistEntries((prev) => [...prev, entry], settings);
+      // A tap you can feel, and a stronger one on the drink that reaches the
+      // goal. Only for taps in the app: a notification quick-log runs with
+      // the app in the background, where there is nothing to feel.
+      if (timestampMs === undefined) {
+        const reached =
+          settings !== null &&
+          prevTodayMl < settings.goalMl &&
+          totalForDay(next, Date.now()) >= settings.goalMl;
+        (reached
+          ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+          : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+        ).catch(() => {});
+      }
+      // Hooked here and not in persistEntries so undoLast can never trigger it.
+      if (settings) {
+        askForReview(next, settings);
+      }
+    },
+    [settings, persistEntries]
+  );
+
+  const addDrinkAt = useCallback(
+    (amountMl: number, timestampMs: number) => {
+      count({ drink: 1, 'drink.past': 1 });
+      persistEntries((prev) => [...prev, { id: makeEntryId(timestampMs), timestamp: timestampMs, amountMl }], settings);
+    },
+    [settings, persistEntries]
+  );
+
+  const deleteDrink = useCallback(
+    (id: string) => {
+      count({ undo: 1 });
+      persistEntries((prev) => prev.filter((e) => e.id !== id), settings);
     },
     [settings, persistEntries]
   );
@@ -118,6 +274,7 @@ export function useHydration(): HydrationState {
     if (entriesRef.current.length === 0) {
       return;
     }
+    count({ undo: 1 });
     persistEntries((prev) => {
       // Backdated quick-log entries mean the last array element isn't
       // necessarily the most recent drink — remove the max-timestamp entry.
@@ -133,15 +290,19 @@ export function useHydration(): HydrationState {
 
   const updateSettings = useCallback(
     (next: Settings) => {
+      if (!settingsRef.current) {
+        count({ onboard: 1 });
+      }
+      settingsRef.current = next;
       setSettings(next);
       void saveSettings(next);
       void setupQuickLogCategory(next.defaultCupMl, next.units);
-      void rescheduleReminders(
-        next,
-        totalForDay(entriesRef.current, Date.now())
-      );
+      void rescheduleReminders(next, entriesRef.current, snoozeRef.current);
+      void importDrinks();
+      // Switching Apple Health on backfills the last 60 days.
+      void syncHealth(entriesRef.current, next);
     },
-    []
+    [importDrinks]
   );
 
   // On foreground: refresh "today" and re-sync scheduled notifications with
@@ -159,10 +320,8 @@ export function useHydration(): HydrationState {
       if (!settings) {
         return;
       }
-      void rescheduleReminders(
-        settings,
-        totalForDay(entriesRef.current, Date.now())
-      );
+      void rescheduleReminders(settings, entriesRef.current, snoozeRef.current);
+      void importDrinks();
       if (settings.remindersEnabled) {
         // Mirror the launch-time revocation check: without this, revoking
         // permission while backgrounded leaves the Settings switch on and
@@ -170,8 +329,8 @@ export function useHydration(): HydrationState {
         void (async () => {
           try {
             const perm = await Notifications.getPermissionsAsync();
-            if (!perm.granted) {
-              updateSettings({ ...settings, remindersEnabled: false });
+            if (!perm.granted && settingsRef.current) {
+              updateSettings({ ...settingsRef.current, remindersEnabled: false });
             }
           } catch {
             // Best-effort; a failed check must not disturb foregrounding.
@@ -180,20 +339,32 @@ export function useHydration(): HydrationState {
       }
     });
     return () => sub.remove();
-  }, [settings, updateSettings]);
+  }, [settings, updateSettings, importDrinks]);
+
+  useEffect(() => {
+    if (!settings) {
+      return;
+    }
+    const subs = [
+      onWidgetTap(() => void importDrinks()),
+      onWatchDrink(() => void importDrinks()),
+    ];
+    return () => subs.forEach((sub) => sub.remove());
+  }, [settings, importDrinks]);
 
   // Quick-log action tapped on a notification (works from background; if the
   // app was killed, the response arrives on next launch). The entry is
   // backdated to when the notification FIRED (not when it was tapped), so an
   // overnight-delayed response lands on the day the reminder belonged to.
   // Known v1 limitation: only the most recent response survives an app kill.
-  const lastResponse = Notifications.useLastNotificationResponse();
+  const lastResponse = useLastNotificationResponse();
   const processedResponses = useRef<Set<string>>(new Set());
   useEffect(() => {
     if (!lastResponse || !settings) {
       return;
     }
-    if (lastResponse.actionIdentifier !== ACTION_LOG_DEFAULT) {
+    const action = lastResponse.actionIdentifier;
+    if (action !== ACTION_LOG_DEFAULT && action !== ACTION_SNOOZE) {
       return;
     }
     const id = lastResponse.notification.request.identifier;
@@ -201,6 +372,14 @@ export function useHydration(): HydrationState {
       return;
     }
     processedResponses.current.add(id);
+    if (action === ACTION_SNOOZE) {
+      count({ snooze: 1 });
+      snoozeRef.current = Date.now() + SNOOZE_MS;
+      setNowTick(Date.now());
+      void rescheduleReminders(settings, entriesRef.current, snoozeRef.current);
+      Notifications.clearLastNotificationResponse();
+      return;
+    }
     // expo-notifications serializes Notification.date as SECONDS on iOS
     // (timeIntervalSince1970 in NotificationRecords.swift) but MILLISECONDS
     // on Android, with no JS-side normalization. 1e11 sits unambiguously
@@ -216,9 +395,13 @@ export function useHydration(): HydrationState {
     settings,
     entries,
     todayTotalMl,
-    streak,
+    streak: streakInfo.days,
+    streakForgiven: streakInfo.forgiven,
     nextReminder,
+    notice,
     logDrink,
+    addDrinkAt,
+    deleteDrink,
     undoLast,
     updateSettings,
   };

@@ -1,0 +1,22 @@
+{
+  "widget": { "promo": "Registre um copo direto da Tela de Início, sem precisar abrir o app.", "link": ["widget"] },
+  "reminder": { "promo": "Lembretes gentis ao longo do dia, que param assim que você bate a meta.", "link": ["alarme"] },
+  "habit": { "promo": "Uma sequência que perdoa um dia perdido por semana, e o histórico de cada dia.", "link": ["hábito", "sequência"] },
+  "tracker": { "caption": "Cada copo, contado", "promo": "Conte cada copo com um toque e veja sua garrafa encher ao longo do dia.", "link": ["registro", "contador"] },
+  "goal": { "caption": "Uma meta diária pelo seu peso", "promo": "Uma meta diária sugerida a partir do seu peso e da sua atividade, ou defina a sua.", "link": ["meta"] },
+  "bottle": { "caption": "Seu dia enche uma garrafa", "promo": "Uma garrafa de água que enche a cada copo que você registra.", "link": ["garrafa"] },
+  "glass": { "caption": "Um toque por copo", "promo": "Três tamanhos de copo e uma quantidade personalizada. Um toque por copo.", "link": ["copo"] },
+  "daily": { "caption": "Beba água o suficiente, todo dia", "promo": "Uma rotina diária de água, simples de manter.", "link": [] },
+  "hydration": { "caption": "Hidratação sem chateação", "promo": "Hidratação sem chateação: os lembretes param quando você bate a meta do dia.", "link": ["hidrata"] },
+  "thirst": { "caption": "Um lembrete antes da sede bater", "promo": "Lembretes espalhados entre a hora de acordar e a de dormir, sempre antes da sede chegar.", "link": [] },
+  "h2o": { "caption": "H2O, sob controle", "promo": "Cada copo de H2O em um só lugar.", "link": [] },
+  "summer": { "caption": "Calorão? Pequenos goles, toda hora", "promo": "Nos dias de calor, pequenos goles ao longo do dia ficam fáceis de manter com o Sip.", "link": [] },
+  "workout": { "caption": "Reabasteça depois de cada treino", "promo": "Registre um copo depois de cada treino e veja o total do dia crescer.", "link": [] },
+  "morning": { "caption": "Comece o dia com água", "promo": "Os lembretes começam quando você acorda e terminam antes de você dormir.", "link": [] },
+  "selfcare": { "caption": "Um pequeno cuidado de todo dia", "promo": "Um copo de água, um pequeno gesto de cuidado com você, todo dia.", "link": ["saúde"] },
+  "notifications": { "caption": "Alertas gentis, nunca spam", "promo": "Notificações gentis que param assim que você bate a meta.", "link": [] },
+  "history": { "caption": "Sua semana de uma olhada só", "promo": "Um gráfico de 7 dias e cada dia que você registrou.", "link": [] },
+  "ipad": { "caption": "Feito para iPad também", "promo": "Sip no iPad: a mesma garrafa, pensada para a tela maior.", "link": [] },
+  "simple": { "caption": "Simples. Uma tela, uma garrafa", "promo": "Uma tela, uma garrafa, um toque por copo.", "link": [] },
+  "brazil": { "caption": "Beba água no seu ritmo", "promo": "Beber água sem chateação: lembretes no seu ritmo, em português, que param assim que você bate a meta do dia.", "link": ["lembretes"] }
+}

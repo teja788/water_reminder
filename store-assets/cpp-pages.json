@@ -1,0 +1,906 @@
+{
+  "note": "Custom product pages (docs/cpp-plan.md). caption = new first-shot caption (null = keep the default page caption); promo = page promotional text; keywords = en-US words to link after 1.4.0 is live; ready=false pages wait for their feature/screens.",
+  "pages": [
+    {
+      "key": "widget",
+      "name": "Widget",
+      "order": [
+        "02-widget",
+        "01-home",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": null,
+      "promo": "Log a glass from your Home Screen, no need to open the app.",
+      "keywords": [
+        "widget"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "reminder",
+      "name": "Reminder",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": null,
+      "promo": "Gentle reminders through your day that stop the moment you reach your goal.",
+      "keywords": [
+        "alarm",
+        "remind"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "habit",
+      "name": "Habit",
+      "order": [
+        "04-history",
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "05-settings"
+      ],
+      "caption": null,
+      "promo": "A streak that forgives one missed day a week, and a history of every day.",
+      "keywords": [
+        "habit",
+        "streak"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "watch",
+      "name": "Apple Watch",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Log a glass from your wrist",
+      "promo": "Sip on Apple Watch: see today's water and log a glass with one tap.",
+      "keywords": [
+        "watch",
+        "wrist"
+      ],
+      "locales": [
+        "de-DE",
+        "en-AU",
+        "en-CA",
+        "en-GB",
+        "en-US",
+        "fr-FR",
+        "ja",
+        "ko"
+      ],
+      "ready": false
+    },
+    {
+      "key": "tracker",
+      "name": "Tracker",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Every glass, counted",
+      "promo": "Count every glass in one tap and watch your bottle fill through the day.",
+      "keywords": [
+        "tracker",
+        "log",
+        "intake"
+      ],
+      "locales": [
+        "en-US",
+        "es-MX",
+        "hi",
+        "it",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "goal",
+      "name": "Goal",
+      "order": [
+        "05-settings",
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history"
+      ],
+      "caption": "A daily goal from your weight",
+      "promo": "A suggested daily goal from your weight and activity, or set your own.",
+      "keywords": [
+        "goal",
+        "calculator"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "pt-BR"
+      ],
+      "ready": true
+    },
+    {
+      "key": "quiet",
+      "name": "Quiet reminders",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Reminders that stop at your goal",
+      "promo": "Reminders back off when you are busy and stop once your goal is met.",
+      "keywords": [
+        "calm",
+        "quiet",
+        "gentle"
+      ],
+      "locales": [
+        "da",
+        "de-DE",
+        "en-US",
+        "nl-NL",
+        "no",
+        "sv"
+      ],
+      "ready": true
+    },
+    {
+      "key": "private",
+      "name": "Private",
+      "order": [
+        "05-settings",
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history"
+      ],
+      "caption": "No account. Stays on your phone",
+      "promo": "No account and no sign-up. Your drink log stays on your device.",
+      "keywords": [
+        "private",
+        "offline"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "fr-FR",
+        "nl-NL"
+      ],
+      "ready": true
+    },
+    {
+      "key": "ounces",
+      "name": "Ounces",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Track in ounces",
+      "promo": "Goal, cups and history in ounces, with your weight in pounds.",
+      "keywords": [
+        "oz",
+        "ounce"
+      ],
+      "locales": [
+        "en-CA",
+        "en-US"
+      ],
+      "ready": true
+    },
+    {
+      "key": "litres",
+      "name": "Litres",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Track in litres and ml",
+      "promo": "Goal and cups in ml, type a goal in litres if you like.",
+      "keywords": [
+        "liter",
+        "litre"
+      ],
+      "locales": [
+        "cs",
+        "da",
+        "de-DE",
+        "en-AU",
+        "en-GB",
+        "en-US",
+        "es-ES",
+        "fi",
+        "fr-FR",
+        "hu",
+        "it",
+        "nl-NL",
+        "no",
+        "pl",
+        "pt-PT",
+        "ro",
+        "sv"
+      ],
+      "ready": true
+    },
+    {
+      "key": "bottle",
+      "name": "Bottle",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Your day fills a bottle",
+      "promo": "A water bottle that fills with every glass you log.",
+      "keywords": [
+        "bottle"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "glass",
+      "name": "Glass",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "One tap per glass",
+      "promo": "Three cup sizes and a custom amount. One tap per glass.",
+      "keywords": [
+        "glass",
+        "cup"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "daily",
+      "name": "Daily water",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Drink enough, every day",
+      "promo": "A simple daily water routine you can keep.",
+      "keywords": [
+        "daily",
+        "drink"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "hydration",
+      "name": "Hydration",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Stay hydrated, quietly",
+      "promo": "Stay hydrated without nagging: reminders end when your goal is met.",
+      "keywords": [
+        "hydrate",
+        "hydration"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "thirst",
+      "name": "Thirst",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "A nudge before you are thirsty",
+      "promo": "Reminders spaced through your waking hours, a nudge before thirst.",
+      "keywords": [
+        "thirst"
+      ],
+      "locales": [
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "it",
+        "pt-BR"
+      ],
+      "ready": true
+    },
+    {
+      "key": "h2o",
+      "name": "H2O",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "H2O, tracked",
+      "promo": "Every glass of H2O in one place.",
+      "keywords": [
+        "h2o",
+        "aqua"
+      ],
+      "locales": [
+        "en-US",
+        "es-MX",
+        "it",
+        "pt-BR"
+      ],
+      "ready": true
+    },
+    {
+      "key": "summer",
+      "name": "Summer heat",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Hot day? Small sips, often",
+      "promo": "On hot days, small sips through the day are easy to keep up with Sip.",
+      "keywords": [
+        "summer",
+        "heat"
+      ],
+      "locales": [
+        "ar-SA",
+        "bn-BD",
+        "en-US",
+        "gu-IN",
+        "hi",
+        "id",
+        "kn-IN",
+        "ml-IN",
+        "mr-IN",
+        "ms",
+        "or-IN",
+        "pa-IN",
+        "pt-BR",
+        "ta-IN",
+        "te-IN",
+        "th",
+        "vi"
+      ],
+      "ready": true
+    },
+    {
+      "key": "workout",
+      "name": "Workout",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Refill after every workout",
+      "promo": "Log a glass after every workout and see your day add up.",
+      "keywords": [
+        "gym",
+        "workout",
+        "sport"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "office",
+      "name": "Office",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "A water break between meetings",
+      "promo": "Gentle water breaks through your working day.",
+      "keywords": [
+        "office",
+        "work",
+        "desk"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "ja",
+        "ko",
+        "nl-NL"
+      ],
+      "ready": true
+    },
+    {
+      "key": "study",
+      "name": "Study",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Water breaks while you study",
+      "promo": "Water breaks spaced through long study sessions.",
+      "keywords": [
+        "study"
+      ],
+      "locales": [
+        "bn-BD",
+        "en-US",
+        "gu-IN",
+        "hi",
+        "id",
+        "ja",
+        "kn-IN",
+        "ko",
+        "ml-IN",
+        "mr-IN",
+        "or-IN",
+        "pa-IN",
+        "ta-IN",
+        "te-IN",
+        "vi"
+      ],
+      "ready": true
+    },
+    {
+      "key": "fasting",
+      "name": "Fasting",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Water from iftar to suhoor",
+      "promo": "Reminders between iftar and suhoor.",
+      "keywords": [
+        "fasting",
+        "ramadan",
+        "iftar"
+      ],
+      "locales": [
+        "ar-SA",
+        "en-US",
+        "he",
+        "id",
+        "ms",
+        "tr",
+        "ur-PK"
+      ],
+      "ready": false
+    },
+    {
+      "key": "morning",
+      "name": "Morning",
+      "order": [
+        "05-settings",
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history"
+      ],
+      "caption": "Start your day with water",
+      "promo": "Reminders start when you wake up and end before you sleep.",
+      "keywords": [
+        "morning",
+        "routine"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "selfcare",
+      "name": "Self-care",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "A small daily act of care",
+      "promo": "A glass of water, a small daily act of care.",
+      "keywords": [
+        "selfcare",
+        "wellness"
+      ],
+      "locales": [
+        "en-AU",
+        "en-CA",
+        "en-GB",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "pt-BR"
+      ],
+      "ready": true
+    },
+    {
+      "key": "notifications",
+      "name": "Notifications",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Gentle alerts, never spam",
+      "promo": "Gentle notifications that stop once your goal is met.",
+      "keywords": [
+        "notification",
+        "alert"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "snooze",
+      "name": "Snooze",
+      "order": [
+        "03-reminder",
+        "01-home",
+        "02-widget",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "\"Not now\" holds reminders an hour",
+      "promo": "Busy? Tap \"Not now\" and reminders wait an hour.",
+      "keywords": [
+        "snooze"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR"
+      ],
+      "ready": true
+    },
+    {
+      "key": "history",
+      "name": "History",
+      "order": [
+        "04-history",
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "05-settings"
+      ],
+      "caption": "Your week at a glance",
+      "promo": "A 7-day chart and every day you have logged.",
+      "keywords": [
+        "chart",
+        "history",
+        "stats"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "ipad",
+      "name": "iPad",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Made for iPad too",
+      "promo": "Sip on iPad: the same bottle, made for the bigger screen.",
+      "keywords": [
+        "ipad",
+        "tablet"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "simple",
+      "name": "Simple",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Simple. One screen, one bottle",
+      "promo": "One screen, one bottle, one tap per glass.",
+      "keywords": [
+        "simple",
+        "minimal",
+        "easy"
+      ],
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-MX",
+        "fr-FR",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "nl-NL",
+        "pt-BR",
+        "tr"
+      ],
+      "ready": true
+    },
+    {
+      "key": "counter",
+      "name": "Counter",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "A water counter that just works",
+      "promo": "A water counter that just works.",
+      "keywords": [
+        "counter"
+      ],
+      "locales": [
+        "cs",
+        "de-DE",
+        "en-US",
+        "pl",
+        "ru"
+      ],
+      "ready": true
+    },
+    {
+      "key": "haptics",
+      "name": "Feel",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Feel every glass you log",
+      "promo": "A soft tap when you log, a buzz when you reach your goal.",
+      "keywords": [],
+      "locales": [
+        "en-US"
+      ],
+      "ready": true
+    },
+    {
+      "key": "india",
+      "name": "India",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Water, every day, your way",
+      "promo": "Sip in Hindi and 9 more Indian languages.",
+      "keywords": [],
+      "locales": [
+        "bn-BD",
+        "en-US",
+        "gu-IN",
+        "hi",
+        "kn-IN",
+        "ml-IN",
+        "mr-IN",
+        "or-IN",
+        "pa-IN",
+        "ta-IN",
+        "te-IN"
+      ],
+      "ready": true
+    },
+    {
+      "key": "brazil",
+      "name": "Brazil",
+      "order": [
+        "01-home",
+        "02-widget",
+        "03-reminder",
+        "04-history",
+        "05-settings"
+      ],
+      "caption": "Drink water at your pace",
+      "promo": "Sip in Portuguese, with reminders that stop at your goal.",
+      "keywords": [],
+      "locales": [
+        "en-US",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "ready": true
+    }
+  ]
+}

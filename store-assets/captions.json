@@ -1,0 +1,334 @@
+{
+  "style": {
+    "text": "#0D2A45",
+    "background": [
+      "#F1F7FD",
+      "#C6DFF4"
+    ],
+    "dots": []
+  },
+  "captions": {
+    "en-US": {
+      "01-home": "Your whole day in one bottle",
+      "02-widget": "Log water from your Home Screen",
+      "03-reminder": "Log or snooze right from the reminder",
+      "04-history": "Build a streak worth keeping",
+      "05-settings": "A goal that fits you"
+    },
+    "de-DE": {
+      "01-home": "Dein ganzer Tag in einer Flasche",
+      "02-widget": "Direkt vom Home-Bildschirm eintragen",
+      "03-reminder": "Eintragen oder in 1 Std. erinnern lassen",
+      "04-history": "Eine Serie, die sich lohnt",
+      "05-settings": "Ein Ziel, das zu dir passt"
+    },
+    "es-MX": {
+      "01-home": "Todo tu día en una botella",
+      "02-widget": "Registra agua desde la pantalla de inicio",
+      "03-reminder": "Añade agua o pospón la notificación",
+      "04-history": "Una racha que vale la pena",
+      "05-settings": "Una meta a tu medida"
+    },
+    "es-ES": {
+      "01-home": "Todo tu día en una botella",
+      "02-widget": "Registra agua desde la pantalla de inicio",
+      "03-reminder": "Añade agua o pospón la notificación",
+      "04-history": "Una racha que vale la pena",
+      "05-settings": "Un objetivo a tu medida"
+    },
+    "fr-FR": {
+      "01-home": "Toute ta journée dans une bouteille",
+      "02-widget": "Ajoute de l’eau depuis l’écran d’accueil",
+      "03-reminder": "Ajoute ou reporte depuis la notification",
+      "04-history": "Une série qui donne envie",
+      "05-settings": "Un objectif fait pour toi"
+    },
+    "it": {
+      "01-home": "Tutta la giornata in una bottiglia",
+      "02-widget": "Registra l’acqua dalla schermata Home",
+      "03-reminder": "Aggiungi o rimanda dalla notifica",
+      "04-history": "Una serie da non spezzare",
+      "05-settings": "Un obiettivo su misura per te"
+    },
+    "nl-NL": {
+      "01-home": "Je hele dag in één fles",
+      "02-widget": "Water bijhouden vanaf je beginscherm",
+      "03-reminder": "Noteer of stel uit vanuit de melding",
+      "04-history": "Een reeks om vol te houden",
+      "05-settings": "Een doel dat bij je past"
+    },
+    "pl": {
+      "01-home": "Cały dzień w jednej butelce",
+      "02-widget": "Zapisuj wodę z ekranu początkowego",
+      "03-reminder": "Zapisz lub odłóż z powiadomienia",
+      "04-history": "Seria, którą warto utrzymać",
+      "05-settings": "Cel dopasowany do ciebie"
+    },
+    "pt-BR": {
+      "01-home": "Seu dia inteiro em uma garrafa",
+      "02-widget": "Registre água direto da Tela de Início",
+      "03-reminder": "Registre ou adie direto da notificação",
+      "04-history": "Uma sequência que vale manter",
+      "05-settings": "Uma meta do seu jeito"
+    },
+    "tr": {
+      "01-home": "Bütün günün tek bir şişede",
+      "02-widget": "Ana Ekrandan su ekle",
+      "03-reminder": "Bildirimden kaydet ya da ertele",
+      "04-history": "Bozmaya kıyamayacağın bir seri",
+      "05-settings": "Sana uygun bir hedef"
+    },
+    "ja": {
+      "01-home": "一日の水分を、ボトル1本で",
+      "02-widget": "ホーム画面から記録",
+      "03-reminder": "通知から記録、またはあとで",
+      "04-history": "続けたくなる連続記録",
+      "05-settings": "あなたに合った目標"
+    },
+    "ko": {
+      "01-home": "하루 수분 섭취를 한 병에",
+      "02-widget": "홈 화면에서 바로 기록",
+      "03-reminder": "알림에서 기록 또는 미루기",
+      "04-history": "지키고 싶은 연속 기록",
+      "05-settings": "나에게 맞는 목표"
+    },
+    "zh-Hant": {
+      "01-home": "一瓶看清你的一天",
+      "02-widget": "在主畫面直接記錄",
+      "03-reminder": "在通知中記錄或延後",
+      "04-history": "值得堅持的連續紀錄",
+      "05-settings": "為你量身打造的目標"
+    },
+    "hi": {
+      "01-home": "आपका पूरा दिन, एक बोतल में",
+      "02-widget": "होम स्क्रीन से ही पानी जोड़ें",
+      "03-reminder": "रिमाइंडर से ही जोड़ें या टालें",
+      "04-history": "ऐसा सिलसिला बनाइए, जो न टूटे",
+      "05-settings": "आपके हिसाब से लक्ष्य"
+    },
+    "ar-SA": {
+      "01-home": "يومك كله في زجاجة واحدة",
+      "02-widget": "سجّل الماء من الشاشة الرئيسية",
+      "03-reminder": "سجّل أو أجّل من التذكير مباشرة",
+      "04-history": "سلسلة أيام تستحق الحفاظ عليها",
+      "05-settings": "هدف يناسبك"
+    },
+    "bn-BD": {
+      "01-home": "আপনার পুরো দিন, একটি বোতলে",
+      "02-widget": "হোম স্ক্রিন থেকেই পানি যোগ করুন",
+      "03-reminder": "রিমাইন্ডার থেকেই যোগ করুন বা পিছিয়ে দিন",
+      "04-history": "ধরে রাখার মতো টানা দিন গড়ুন",
+      "05-settings": "আপনার মাপের লক্ষ্য"
+    },
+    "ca": {
+      "01-home": "Tot el teu dia en una ampolla",
+      "02-widget": "Registra aigua des de la pantalla d'inici",
+      "03-reminder": "Registra o ajorna des de l'avís",
+      "04-history": "Una ratxa que val la pena",
+      "05-settings": "Un objectiu a la teva mida"
+    },
+    "cs": {
+      "01-home": "Celý tvůj den v jedné láhvi",
+      "02-widget": "Zapisuj vodu přímo z plochy",
+      "03-reminder": "Zapiš nebo odlož z připomínky",
+      "04-history": "Série, kterou chceš udržet",
+      "05-settings": "Cíl, který ti sedí"
+    },
+    "da": {
+      "01-home": "Hele din dag i én flaske",
+      "02-widget": "Registrér vand fra hjemmeskærmen",
+      "03-reminder": "Registrér eller udsæt direkte fra påmindelsen",
+      "04-history": "En stime, der er værd at holde",
+      "05-settings": "Et mål, der passer til dig"
+    },
+    "el": {
+      "01-home": "Όλη σου η μέρα σε ένα μπουκάλι",
+      "02-widget": "Καταγραφή από την Οθόνη Αφετηρίας",
+      "03-reminder": "Κατέγραψε ή ανέβαλε από την ειδοποίηση",
+      "04-history": "Ένα σερί που αξίζει να κρατήσεις",
+      "05-settings": "Ένας στόχος στα μέτρα σου"
+    },
+    "fi": {
+      "01-home": "Koko päiväsi yhdessä pullossa",
+      "02-widget": "Kirjaa vettä Koti-valikosta",
+      "03-reminder": "Kirjaa tai siirrä suoraan muistutuksesta",
+      "04-history": "Putki, joka kannattaa pitää",
+      "05-settings": "Sinulle sopiva tavoite"
+    },
+    "fr-CA": {
+      "01-home": "Toute ta journée dans une bouteille",
+      "02-widget": "Ajoute de l'eau depuis l'écran d'accueil",
+      "03-reminder": "Ajoute ou reporte depuis le rappel",
+      "04-history": "Une série qui donne envie",
+      "05-settings": "Un objectif fait pour toi"
+    },
+    "gu-IN": {
+      "01-home": "તમારો આખો દિવસ, એક બોટલમાં",
+      "02-widget": "હોમ સ્ક્રીન પરથી જ પાણી ઉમેરો",
+      "03-reminder": "રિમાઇન્ડર પરથી જ ઉમેરો કે ટાળો",
+      "04-history": "સળંગ દિવસો બનાવો, જે તૂટે નહીં",
+      "05-settings": "તમને અનુરૂપ લક્ષ્ય"
+    },
+    "he": {
+      "01-home": "כל היום שלך בבקבוק אחד",
+      "02-widget": "רושמים מים ממסך הבית",
+      "03-reminder": "רושמים או דוחים ישר מהתזכורת",
+      "04-history": "רצף ששווה לשמור עליו",
+      "05-settings": "יעד שמתאים לך"
+    },
+    "hr": {
+      "01-home": "Cijeli tvoj dan u jednoj boci",
+      "02-widget": "Bilježi vodu s početnog zaslona",
+      "03-reminder": "Zabilježi ili odgodi iz podsjetnika",
+      "04-history": "Niz koji vrijedi čuvati",
+      "05-settings": "Cilj po tvojoj mjeri"
+    },
+    "hu": {
+      "01-home": "Az egész napod egy palackban",
+      "02-widget": "Rögzíts vizet a kezdőképernyőről",
+      "03-reminder": "Rögzíts vagy halassz az értesítésből",
+      "04-history": "Megtartásra méltó sorozat",
+      "05-settings": "Hozzád illő cél"
+    },
+    "id": {
+      "01-home": "Seharian penuh dalam satu botol",
+      "02-widget": "Catat air dari layar utama",
+      "03-reminder": "Catat atau tunda dari notifikasi",
+      "04-history": "Hari beruntun yang layak dijaga",
+      "05-settings": "Target yang pas untukmu"
+    },
+    "kn-IN": {
+      "01-home": "ನಿಮ್ಮ ಇಡೀ ದಿನ ಒಂದೇ ಬಾಟಲಿನಲ್ಲಿ",
+      "02-widget": "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದಲೇ ನೀರು ಸೇರಿಸಿ",
+      "03-reminder": "ರಿಮೈಂಡರ್‌ನಿಂದಲೇ ಸೇರಿಸಿ ಅಥವಾ ಮುಂದೂಡಿ",
+      "04-history": "ಮುರಿಯದ ಸರಣಿ ಕಟ್ಟಿಕೊಳ್ಳಿ",
+      "05-settings": "ನಿಮಗೆ ಹೊಂದುವ ಗುರಿ"
+    },
+    "ml-IN": {
+      "01-home": "നിങ്ങളുടെ ദിവസം മുഴുവൻ ഒരു കുപ്പിയിൽ",
+      "02-widget": "ഹോം സ്ക്രീനിൽ നിന്നുതന്നെ വെള്ളം ചേർക്കൂ",
+      "03-reminder": "റിമൈൻഡറിൽ നിന്നുതന്നെ ചേർക്കാം, നീട്ടാം",
+      "04-history": "മുറിയാത്ത തുടർച്ച നേടൂ",
+      "05-settings": "നിങ്ങൾക്ക് ചേരുന്ന ലക്ഷ്യം"
+    },
+    "mr-IN": {
+      "01-home": "तुमचा संपूर्ण दिवस, एका बाटलीत",
+      "02-widget": "होम स्क्रीनवरूनच पाणी नोंदवा",
+      "03-reminder": "रिमाइंडरमधूनच नोंदवा किंवा पुढे ढकला",
+      "04-history": "न तुटणारी सलग मालिका बनवा",
+      "05-settings": "तुमच्यासाठी योग्य ध्येय"
+    },
+    "ms": {
+      "01-home": "Sepanjang hari dalam satu botol",
+      "02-widget": "Rekod air dari Skrin Utama",
+      "03-reminder": "Rekod atau tunda terus dari peringatan",
+      "04-history": "Rekod berturut-turut yang berbaloi",
+      "05-settings": "Sasaran yang sesuai untuk anda"
+    },
+    "no": {
+      "01-home": "Hele dagen din i én flaske",
+      "02-widget": "Logg vann fra Hjem-skjermen",
+      "03-reminder": "Logg eller utsett rett fra påminnelsen",
+      "04-history": "En rekke verdt å holde på",
+      "05-settings": "Et mål som passer deg"
+    },
+    "or-IN": {
+      "01-home": "ଆପଣଙ୍କ ପୂରା ଦିନ, ଗୋଟିଏ ବୋତଲରେ",
+      "02-widget": "ହୋମ୍ ସ୍କ୍ରିନରୁ ହିଁ ପାଣି ଯୋଡ଼ନ୍ତୁ",
+      "03-reminder": "ରିମାଇଣ୍ଡରରୁ ହିଁ ଯୋଡ଼ନ୍ତୁ ବା ପଛେଇ ଦିଅନ୍ତୁ",
+      "04-history": "ଲଗାତାର ଦିନ ଗଢ଼ନ୍ତୁ, ଯାହା ନ ଭାଙ୍ଗେ",
+      "05-settings": "ଆପଣଙ୍କ ପାଇଁ ଉପଯୁକ୍ତ ଲକ୍ଷ୍ୟ"
+    },
+    "pa-IN": {
+      "01-home": "ਤੁਹਾਡਾ ਪੂਰਾ ਦਿਨ, ਇੱਕ ਬੋਤਲ ਵਿੱਚ",
+      "02-widget": "ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਹੀ ਪਾਣੀ ਜੋੜੋ",
+      "03-reminder": "ਰਿਮਾਈਂਡਰ ਤੋਂ ਹੀ ਜੋੜੋ ਜਾਂ ਟਾਲੋ",
+      "04-history": "ਲਗਾਤਾਰ ਦਿਨ ਬਣਾਓ, ਜੋ ਨਾ ਟੁੱਟਣ",
+      "05-settings": "ਤੁਹਾਡੇ ਮੁਤਾਬਕ ਟੀਚਾ"
+    },
+    "pt-PT": {
+      "01-home": "O teu dia inteiro numa garrafa",
+      "02-widget": "Regista água a partir do ecrã principal",
+      "03-reminder": "Regista ou adia a partir da notificação",
+      "04-history": "Uma série que vale a pena manter",
+      "05-settings": "Um objetivo à tua medida"
+    },
+    "ro": {
+      "01-home": "Toată ziua ta într-o sticlă",
+      "02-widget": "Notează apa din ecranul principal",
+      "03-reminder": "Notează sau amână direct din memento",
+      "04-history": "O serie care merită păstrată",
+      "05-settings": "Un obiectiv pe măsura ta"
+    },
+    "ru": {
+      "01-home": "Весь ваш день в одной бутылке",
+      "02-widget": "Записывайте воду с экрана «Домой»",
+      "03-reminder": "Запишите или отложите прямо из уведомления",
+      "04-history": "Серия, которую хочется сохранить",
+      "05-settings": "Цель под вас"
+    },
+    "sk": {
+      "01-home": "Celý tvoj deň v jednej fľaši",
+      "02-widget": "Zapisuj vodu priamo z plochy",
+      "03-reminder": "Zapíš alebo odlož z pripomienky",
+      "04-history": "Séria, ktorú chceš udržať",
+      "05-settings": "Cieľ, ktorý ti sedí"
+    },
+    "sl-SI": {
+      "01-home": "Ves tvoj dan v eni steklenici",
+      "02-widget": "Beleži vodo z začetnega zaslona",
+      "03-reminder": "Zabeleži ali odloži kar iz opomnika",
+      "04-history": "Niz, ki ga želiš ohraniti",
+      "05-settings": "Cilj po tvoji meri"
+    },
+    "sv": {
+      "01-home": "Hela din dag i en flaska",
+      "02-widget": "Logga vatten från hemskärmen",
+      "03-reminder": "Logga eller skjut upp direkt i påminnelsen",
+      "04-history": "En svit värd att behålla",
+      "05-settings": "Ett mål som passar dig"
+    },
+    "ta-IN": {
+      "01-home": "உங்கள் முழு நாளும் ஒரே பாட்டிலில்",
+      "02-widget": "முகப்புத் திரையிலிருந்தே பதிவு செய்யுங்கள்",
+      "03-reminder": "நினைவூட்டலிலிருந்தே பதிவு அல்லது தள்ளிவைப்பு",
+      "04-history": "உடையாத தொடரை உருவாக்குங்கள்",
+      "05-settings": "உங்களுக்கு ஏற்ற இலக்கு"
+    },
+    "te-IN": {
+      "01-home": "మీ రోజంతా ఒకే బాటిల్‌లో",
+      "02-widget": "హోమ్ స్క్రీన్ నుంచే నీరు జోడించండి",
+      "03-reminder": "రిమైండర్‌లోనే జోడించండి లేదా వాయిదా వేయండి",
+      "04-history": "తెగని వరుసను నిర్మించండి",
+      "05-settings": "మీకు సరిపోయే లక్ష్యం"
+    },
+    "th": {
+      "01-home": "ทั้งวันในขวดเดียว",
+      "02-widget": "บันทึกน้ำจากหน้าจอโฮม",
+      "03-reminder": "บันทึกหรือเลื่อน จากการแจ้งเตือน",
+      "04-history": "สร้างสถิติวันต่อเนื่อง",
+      "05-settings": "เป้าหมายที่ใช่สำหรับคุณ"
+    },
+    "uk": {
+      "01-home": "Увесь ваш день в одній пляшці",
+      "02-widget": "Записуйте воду з початкового екрана",
+      "03-reminder": "Запишіть або відкладіть просто зі сповіщення",
+      "04-history": "Серія, яку хочеться зберегти",
+      "05-settings": "Мета під вас"
+    },
+    "ur-PK": {
+      "01-home": "آپ کا پورا دن ایک بوتل میں",
+      "02-widget": "ہوم اسکرین سے پانی درج کریں",
+      "03-reminder": "یاد دہانی سے ہی درج کریں یا مؤخر",
+      "04-history": "ایسا سلسلہ جو قائم رکھنے کے لائق ہو",
+      "05-settings": "آپ کے مطابق ہدف"
+    },
+    "vi": {
+      "01-home": "Cả ngày của bạn trong một chai",
+      "02-widget": "Ghi nước từ Màn hình chính",
+      "03-reminder": "Ghi hoặc hoãn ngay từ lời nhắc",
+      "04-history": "Chuỗi ngày đáng để giữ",
+      "05-settings": "Mục tiêu vừa vặn với bạn"
+    }
+  }
+}

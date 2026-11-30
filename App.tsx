@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
   Pressable,
@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { darkTheme, lightTheme } from './src/theme';
 import { useHydration } from './src/state';
+import { t } from './src/i18n';
+import { startAnalytics } from './src/analytics';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
@@ -17,9 +19,9 @@ import SettingsScreen from './src/screens/SettingsScreen';
 type Tab = 'home' | 'history' | 'settings';
 
 const TABS: Array<{ id: Tab; label: string; icon: string }> = [
-  { id: 'home', label: 'Today', icon: '💧' },
-  { id: 'history', label: 'History', icon: '📊' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+  { id: 'home', label: t.tabs.today, icon: '💧' },
+  { id: 'history', label: t.tabs.history, icon: '📊' },
+  { id: 'settings', label: t.tabs.settings, icon: '⚙️' },
 ];
 
 export default function App() {
@@ -27,6 +29,7 @@ export default function App() {
   const theme = scheme === 'dark' ? darkTheme : lightTheme;
   const hydration = useHydration();
   const [tab, setTab] = useState<Tab>('home');
+  useEffect(() => startAnalytics(), []);
 
   if (!hydration.ready) {
     return (

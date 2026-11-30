@@ -3,16 +3,23 @@
     "name": "Water Reminder",
     "slug": "water_reminder",
     "owner": "seeker88",
-    "version": "1.0.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
+      "appStoreUrl": "https://apps.apple.com/app/id6801325939",
       "bundleIdentifier": "com.teja788.waterreminder",
-      "buildNumber": "1",
+      "appleTeamId": "9WU98AXT3W",
+      "buildNumber": "6",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSHealthUpdateUsageDescription": "Sip saves the water you log to Apple Health when you turn this on in Settings.",
+        "NSHealthShareUsageDescription": "Sip does not read your health data. It only saves the water you log."
+      },
+      "entitlements": {
+        "com.apple.developer.healthkit": true
       }
     },
     "android": {
@@ -41,7 +48,78 @@
             "backgroundColor": "#0E1620"
           }
         }
-      ]
+      ],
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "en",
+            "ar",
+            "bn",
+            "ca",
+            "cs",
+            "da",
+            "de",
+            "el",
+            "es",
+            "fi",
+            "fr",
+            "gu",
+            "he",
+            "hi",
+            "hr",
+            "hu",
+            "id",
+            "it",
+            "ja",
+            "kn",
+            "ko",
+            "ml",
+            "mr",
+            "ms",
+            "nb",
+            "nl",
+            "or",
+            "pa",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sv",
+            "ta",
+            "te",
+            "th",
+            "tr",
+            "uk",
+            "ur",
+            "vi",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "./plugins/withWidgetLocalizations",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "SipWidget",
+              "displayName": "Sip",
+              "description": "Today's water at a glance. Tap to log a cup.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular",
+                  "accessoryRectangular"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "@bacons/apple-targets"
     ],
     "extra": {
       "eas": {

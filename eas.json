@@ -11,7 +11,10 @@
     },
     "preview": {
       "distribution": "internal",
-      "channel": "preview"
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_COUNTS_URL": "https://app-counts.vivekananda-archive.workers.dev/c"
+      }
     },
     "simulator": {
       "ios": {
@@ -21,10 +24,18 @@
     },
     "production": {
       "autoIncrement": true,
-      "channel": "production"
+      "channel": "production",
+      "env": {
+        "EXPO_PUBLIC_COUNTS_URL": "https://app-counts.vivekananda-archive.workers.dev/c"
+      }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6801325939",
+        "appleTeamId": "9WU98AXT3W"
+      }
+    }
   }
 }

@@ -1,0 +1,21 @@
+{
+  "widget": { "promo": "Registra un vaso desde la pantalla de inicio, sin abrir la app.", "link": ["widget"] },
+  "reminder": { "promo": "Recordatorios suaves durante el día que se detienen en cuanto llegas a tu meta.", "link": ["alarma"] },
+  "habit": { "promo": "Una racha que perdona un día fallado por semana, y el historial de cada día.", "link": ["hábito", "racha"] },
+  "tracker": { "caption": "Cada vaso, contado", "promo": "Cuenta cada vaso con un toque y mira cómo se llena tu botella durante el día.", "link": ["rastreador", "registro", "contador"] },
+  "goal": { "caption": "Una meta diaria según tu peso", "promo": "Una meta diaria sugerida según tu peso y tu actividad, o pon la tuya.", "link": ["meta"] },
+  "bottle": { "caption": "Tu día llena una botella", "promo": "Una botella de agua que se llena con cada vaso que registras.", "link": ["botella"] },
+  "glass": { "caption": "Un toque por vaso", "promo": "Tres tamaños de vaso y una cantidad a tu gusto. Un toque por vaso.", "link": ["vaso"] },
+  "daily": { "caption": "Toma suficiente agua, cada día", "promo": "Una rutina diaria de agua, sencilla y fácil de mantener.", "link": [] },
+  "hydration": { "caption": "Hidrátate, sin molestias", "promo": "Hidrátate sin que te estén molestando: los recordatorios terminan al llegar a tu meta.", "link": ["hidratación"] },
+  "thirst": { "caption": "Un aviso antes de tener sed", "promo": "Recordatorios repartidos entre que despiertas y te duermes, un aviso antes de la sed.", "link": [] },
+  "h2o": { "caption": "Tu H2O, bajo control", "promo": "Cada vaso de H2O en un solo lugar.", "link": [] },
+  "workout": { "caption": "Recarga agua después de entrenar", "promo": "Registra un vaso después de cada entrenamiento y mira cómo suma tu día.", "link": [] },
+  "morning": { "caption": "Empieza tu día con agua", "promo": "Los recordatorios empiezan cuando te despiertas y terminan antes de dormir.", "link": [] },
+  "selfcare": { "caption": "Un pequeño cuidado diario", "promo": "Un vaso de agua, un pequeño gesto diario para cuidarte.", "link": [] },
+  "notifications": { "caption": "Avisos suaves, nunca spam", "promo": "Notificaciones suaves que se detienen en cuanto llegas a tu meta.", "link": ["aviso"] },
+  "snooze": { "caption": "“Ahora no” pausa una hora", "promo": "¿Sin tiempo ahora? Toca “Ahora no” y los recordatorios esperan una hora.", "link": [] },
+  "history": { "caption": "Tu semana de un vistazo", "promo": "Una gráfica de 7 días y cada día que has registrado.", "link": [] },
+  "ipad": { "caption": "También hecho para iPad", "promo": "Sip en iPad: la misma botella, pensada para la pantalla grande.", "link": [] },
+  "simple": { "caption": "Simple. Una pantalla, una botella", "promo": "Una pantalla, una botella, un toque por vaso.", "link": [] }
+}
