@@ -1,0 +1,90 @@
+{
+  "en": {
+    "trust": ["No account", "No ads", "Your drinks stay on your device"],
+    "hydration-check": {
+      "hook": "STOP SCROLLING — <mark>HYDRATION CHECK 💧</mark>",
+      "sub": "POV: 3 coffees, 0 glasses of water today",
+      "lapse": "one day, sped up",
+      "cta": "Go take a sip right now.",
+      "ask": "Comment how many glasses you've had today 👇"
+    },
+    "vs-other-apps": {
+      "hook": "Why I built my own <mark>Water Reminder</mark> app",
+      "others": "Other water apps",
+      "bad": ["Create an account", "14-question quiz", "$9.99/week paywall", "Pings you at 2 AM"],
+      "good": [
+        "Zero account. Your drinks stay on this device",
+        "Stops reminding once you hit your goal",
+        "Never pings while you sleep"
+      ],
+      "tagline": "Simple. Private. Free."
+    },
+    "sleep-no-nag": {
+      "hook": "Your water app should <mark>let you sleep</mark> 😴",
+      "others": "Other water apps",
+      "bad": ["Pings you at 2 AM", "Still nags after your goal", "Guilt-trips you", "Never takes a night off"],
+      "good": ["Goal hit? It goes quiet", "Late at night? Still quiet"],
+      "tagline": "Simple. Private. Free."
+    },
+    "lockscreen-quicklog": {
+      "hook": "Log water <mark>WITHOUT</mark> even opening the app",
+      "now": "now",
+      "logged": "One tap. Already in your log",
+      "streak": "And your streak keeps going"
+    },
+    "weight-calculator": {
+      "hook": "8 glasses a day is a <mark>myth.</mark>",
+      "find": "Find your real number 👇",
+      "pause": "Pause on your weight!",
+      "ask": "Comment your number 💧",
+      "note": "General daily target suggestion based on weight & activity. Not medical advice."
+    },
+    "dark-streak-loop": {
+      "hook": "The most <mark>satisfying</mark> way to hit your daily water goal"
+    }
+  },
+  "hi": {
+    "trust": ["कोई अकाउंट नहीं", "कोई विज्ञापन नहीं", "आपका रिकॉर्ड इसी डिवाइस पर"],
+    "hydration-check": {
+      "hook": "आज कितना पानी पिया? <mark>सच बताना 👀💧</mark>",
+      "sub": "POV: आज 3 कप चाय, 0 गिलास पानी",
+      "lapse": "पूरा दिन, कुछ सेकंड में",
+      "cta": "अभी एक घूँट पानी पी लो।",
+      "ask": "आज कितने गिलास पिए? कमेंट में बताओ 👇"
+    },
+    "vs-other-apps": {
+      "hook": "मैंने अपना <mark>वॉटर रिमाइंडर</mark> ऐप क्यों बनाया",
+      "others": "पानी वाले बाकी ऐप",
+      "bad": ["पहले अकाउंट बनाओ", "14 सवालों का क्विज़", "हर हफ़्ते $9.99 दो", "रात 2 बजे नोटिफ़िकेशन"],
+      "good": [
+        "कोई अकाउंट नहीं। आपका रिकॉर्ड इसी डिवाइस पर",
+        "लक्ष्य पूरा होते ही रिमाइंडर बंद",
+        "सोते समय कोई रिमाइंडर नहीं"
+      ],
+      "tagline": "आसान। प्राइवेट। फ़्री।"
+    },
+    "sleep-no-nag": {
+      "hook": "पानी वाला ऐप आपको <mark>सोने तो दे</mark> 😴",
+      "others": "पानी वाले बाकी ऐप",
+      "bad": ["रात 2 बजे नोटिफ़िकेशन", "लक्ष्य पूरा, फिर भी टोकना", "हर बार ताना मारना", "एक रात की भी छुट्टी नहीं"],
+      "good": ["लक्ष्य पूरा? अब शांति", "रात हो गई? तब भी शांति"],
+      "tagline": "आसान। प्राइवेट। फ़्री।"
+    },
+    "lockscreen-quicklog": {
+      "hook": "ऐप <mark>खोले बिना</mark> पानी दर्ज करो",
+      "now": "अभी",
+      "logged": "एक टैप, और रिकॉर्ड में जुड़ गया",
+      "streak": "सिलसिला भी जारी है"
+    },
+    "weight-calculator": {
+      "hook": "रोज़ 8 गिलास पानी? <mark>यह मिथक है।</mark>",
+      "find": "अपना असली नंबर देखो 👇",
+      "pause": "अपने वज़न पर वीडियो रोको!",
+      "ask": "अपना नंबर कमेंट करो 💧",
+      "note": "वज़न और सक्रियता के हिसाब से रोज़ के लक्ष्य का सामान्य सुझाव। यह मेडिकल सलाह नहीं है।"
+    },
+    "dark-streak-loop": {
+      "hook": "रोज़ का पानी पूरा करने का सबसे <mark>सुकून भरा</mark> तरीका"
+    }
+  }
+}

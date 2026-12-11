@@ -45,3 +45,6 @@ store-assets/screenshots/
 store-assets/screenshot-frames/
 store-assets/custom-pages/
 store-assets/creative/
+
+# rendered Reels, regenerate with scripts/reels/render.mjs
+out/
