@@ -21,8 +21,10 @@ yarn-error.*
 *.tsbuildinfo
 /ios
 /android
+out/
 
 # Not needed in the build
 docs/
 .claude/
 store-assets/
+scripts/reels/
