@@ -19,7 +19,7 @@ import { onWidgetTap, syncWidget } from './widget';
 import { onWatchDrink, syncWatch } from './watch';
 import { syncHealth } from './health';
 import { noteInAppDrink } from './selfLed';
-import { count } from './analytics';
+import { count, countReminders } from './analytics';
 
 /** Rating ask after a drink lands (in-app or widget). The policy in
  *  ./logic/review decides; this only gathers its inputs. */
@@ -87,15 +87,16 @@ export function useHydration(): HydrationState {
   useEffect(() => {
     (async () => {
       let [s, e] = await Promise.all([loadSettings(), loadEntries()]);
-      if (s?.remindersEnabled) {
+      if (s) {
         try {
           // The user may have revoked notification permission in iOS Settings
           // since last launch; don't keep pretending reminders are on.
           const perm = await Notifications.getPermissionsAsync();
-          if (!perm.granted) {
+          if (s.remindersEnabled && !perm.granted) {
             s = { ...s, remindersEnabled: false };
             void saveSettings(s);
           }
+          void countReminders(perm.granted, s.remindersEnabled);
         } catch {
           // Permission plumbing must never block startup: an unguarded throw
           // here would skip setReady(true) and hang the loading screen forever.
@@ -292,6 +293,8 @@ export function useHydration(): HydrationState {
     (next: Settings) => {
       if (!settingsRef.current) {
         count({ onboard: 1 });
+        // Onboarding asks for permission and stores the answer in the switch.
+        void countReminders(next.remindersEnabled, next.remindersEnabled);
       }
       settingsRef.current = next;
       setSettings(next);
@@ -322,21 +325,24 @@ export function useHydration(): HydrationState {
       }
       void rescheduleReminders(settings, entriesRef.current, snoozeRef.current);
       void importDrinks();
-      if (settings.remindersEnabled) {
-        // Mirror the launch-time revocation check: without this, revoking
-        // permission while backgrounded leaves the Settings switch on and
-        // keeps scheduling notifications iOS silently drops.
-        void (async () => {
-          try {
-            const perm = await Notifications.getPermissionsAsync();
-            if (!perm.granted && settingsRef.current) {
-              updateSettings({ ...settingsRef.current, remindersEnabled: false });
-            }
-          } catch {
-            // Best-effort; a failed check must not disturb foregrounding.
+      // Mirror the launch-time revocation check: without this, revoking
+      // permission while backgrounded leaves the Settings switch on and
+      // keeps scheduling notifications iOS silently drops.
+      void (async () => {
+        try {
+          const perm = await Notifications.getPermissionsAsync();
+          const current = settingsRef.current;
+          if (!current) {
+            return;
           }
-        })();
-      }
+          if (current.remindersEnabled && !perm.granted) {
+            updateSettings({ ...current, remindersEnabled: false });
+          }
+          void countReminders(perm.granted, current.remindersEnabled);
+        } catch {
+          // Best-effort; a failed check must not disturb foregrounding.
+        }
+      })();
     });
     return () => sub.remove();
   }, [settings, updateSettings, importDrinks]);
@@ -364,6 +370,12 @@ export function useHydration(): HydrationState {
       return;
     }
     const action = lastResponse.actionIdentifier;
+    if (action === Notifications.DEFAULT_ACTION_IDENTIFIER) {
+      // Tapped the reminder itself, which opens Sip. Cleared so it counts once.
+      count({ 'reminder.open': 1 });
+      Notifications.clearLastNotificationResponse();
+      return;
+    }
     if (action !== ACTION_LOG_DEFAULT && action !== ACTION_SNOOZE) {
       return;
     }
