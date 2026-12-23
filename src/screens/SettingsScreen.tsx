@@ -43,7 +43,7 @@ const MAX_CUP_ML = 5000;
 /** "My bottle" sizes outside this are a typo, not a bottle. */
 const MIN_BOTTLE_ML = 250;
 const MAX_BOTTLE_ML = 3000;
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.4.1';
 // Apple's own "leave a review" deep link. The in-app StoreKit sheet is NOT
 // used here on purpose: it silently does nothing once the user's three yearly
 // prompts are spent, so a button wired to it looks broken. See src/review.ts
