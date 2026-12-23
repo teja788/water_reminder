@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 
 import { DrinkEntry, Settings } from '../../types';
 import {
+  LATER_DAYS,
+  computeLaterReminderTimes,
   computeTodayReminderTimes,
   computeTomorrowReminderTimes,
   learnedCutoffMinutes,
@@ -134,4 +136,25 @@ test('a drink is prompted only when a reminder was due in the hour before it', (
   assert.equal(wasPrompted([due], at(14, 10, 30).getTime()), true);
   assert.equal(wasPrompted([due], at(14, 11, 5).getTime()), false);
   assert.equal(wasPrompted([due], at(14, 9, 50).getTime()), false);
+});
+
+test('someone who stops opening Sip still gets one reminder a day for two weeks', () => {
+  const later = computeLaterReminderTimes(at(14, 20), SETTINGS);
+  assert.equal(later.length, LATER_DAYS);
+  // Day after tomorrow onward, one per day, halfway between 07:00 and 22:00.
+  assert.deepEqual(later.map((d) => d.toDateString()), Array.from({ length: 14 }, (_, i) => at(16 + i, 0).toDateString()));
+  assert.ok(later.every((d) => hhmm(d) === '14:30'));
+  assert.ok(computeLaterReminderTimes(at(14, 20), { ...SETTINGS, quietMode: true }).every((d) => hhmm(d) === '16:00'));
+  assert.deepEqual(computeLaterReminderTimes(at(14, 20), { ...SETTINGS, remindersEnabled: false }), []);
+});
+
+test('the fullest schedule stays within the 64 notifications iOS allows', () => {
+  const s = { ...SETTINGS, wakeMinutes: 0, sleepMinutes: 23 * 60 + 59, goalMl: 20000, defaultCupMl: 50 };
+  const now = at(14, 0);
+  const all = [
+    ...computeTodayReminderTimes(now, s, []),
+    ...computeTomorrowReminderTimes(now, s, []),
+    ...computeLaterReminderTimes(now, s),
+  ];
+  assert.ok(all.length <= 64, `${all.length} scheduled`);
 });

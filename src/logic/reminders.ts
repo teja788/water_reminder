@@ -5,7 +5,8 @@ const MINUTE_MS = 60 * 1000;
 /**
  * Never schedule two reminders closer than this. Also load-bearing for the
  * iOS 64-scheduled-notification cap: at the widest wake/sleep window it bounds
- * the schedule to ~47 (24 today + 23 tomorrow) — don't lower it casually.
+ * the schedule to ~47 (24 today + 23 tomorrow), and LATER_DAYS adds 14 more:
+ * 61 in all — don't lower it casually.
  */
 const MIN_GAP_MS = 45 * MINUTE_MS;
 /** Give the user breathing room after "now" before the next nudge. */
@@ -26,6 +27,9 @@ const CUTOFF_GRACE_MINUTES = 30;
 /** The learned cutoff never comes earlier than this before bedtime: a week of
  *  morning-only logging must not end every day's reminders at breakfast. */
 const CUTOFF_FLOOR_BEFORE_SLEEP_MINUTES = 4 * 60;
+
+/** After tomorrow, one gentle reminder a day for this many days (see the 64 cap above). */
+export const LATER_DAYS = 14;
 
 /** Quiet mode's single check: 4 PM, and only while under this share of the goal. */
 export const QUIET_CHECK_MINUTES = 16 * 60;
@@ -178,6 +182,24 @@ export function computeTomorrowReminderTimes(
   const end = endOfReminders(tomorrow, settings, entries);
   const wanted = Math.ceil(settings.goalMl / settings.defaultCupMl);
   return spread(start, end, wanted);
+}
+
+/**
+ * One reminder a day for the LATER_DAYS days after tomorrow, for someone who
+ * stops opening Sip: without these, reminders went silent for good after one
+ * missed day. Mid-day (halfway from wake to sleep), or quiet mode's 4 PM.
+ * Any open or log reschedules everything, so active users never get them.
+ */
+export function computeLaterReminderTimes(now: Date, settings: Settings): Date[] {
+  if (!settings.remindersEnabled) {
+    return [];
+  }
+  const minutes = settings.quietMode
+    ? QUIET_CHECK_MINUTES
+    : Math.round((settings.wakeMinutes + settings.sleepMinutes) / 2);
+  return Array.from({ length: LATER_DAYS }, (_, i) =>
+    atMinutes(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2 + i), minutes)
+  );
 }
 
 /** A drink counts as prompted when a reminder was due in the hour before it. */

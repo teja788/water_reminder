@@ -5,6 +5,7 @@ import { formatAmount } from './logic/hydration';
 import { t } from './i18n';
 import {
   BACKOFF_AFTER,
+  computeLaterReminderTimes,
   computeTodayReminderTimes,
   computeTomorrowReminderTimes,
 } from './logic/reminders';
@@ -74,8 +75,8 @@ let rescheduleQueue: Promise<void> = Promise.resolve();
  * every foreground, every log/undo, and after settings changes. Calls are
  * serialized through a queue so two rapid logs can't interleave their
  * cancel/schedule phases (which would leave duplicate or missing reminders).
- * Schedules the rest of today (progress-aware) plus tomorrow (baseline),
- * staying far under the 64-notification iOS limit.
+ * Schedules the rest of today (progress-aware), tomorrow (baseline) and one
+ * gentle reminder a day for two weeks after, within the 64-notification iOS limit.
  * The returned promise always resolves — failures are swallowed to protect
  * the queue, so callers cannot observe success/failure by awaiting it.
  */
@@ -109,10 +110,15 @@ async function doReschedule(
     computeTodayReminderTimes(now, settings, entries, snoozedUntil),
     computeTomorrowReminderTimes(now, settings, entries),
   ];
-  void rememberSchedule(batches.flat().map((d) => d.getTime()), now.getTime());
-  const times = batches.flatMap((batch) =>
-    batch.map((date, i) => ({ date, i, soft: i >= BACKOFF_AFTER }))
-  );
+  const later = computeLaterReminderTimes(now, settings);
+  void rememberSchedule([...batches.flat(), ...later].map((d) => d.getTime()), now.getTime());
+  const times = [
+    ...batches.flatMap((batch) =>
+      batch.map((date, i) => ({ date, i, soft: i >= BACKOFF_AFTER }))
+    ),
+    // Nobody has opened Sip for a day by then, so always the softer copy.
+    ...later.map((date, i) => ({ date, i, soft: true })),
+  ];
   await Promise.all(
     times.map(({ date, i, soft }) => {
       // Key the message off the target hour, not the array index. The times
